@@ -1,0 +1,1313 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="Guia completo em português para criar influenciadores e vídeos UGC realistas com IA: 8 capítulos, 27 passos, 18 prompts prontos para copiar e vitrine de vídeos.">
+  <title>Guia UGC com IA — Crie sua Influenciadora e Vídeos Realistas</title>
+  <link rel="icon" href="assets/sam-avatar.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- SVG Icons -->
+  <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#topo">
+        <img class="brand-avatar" src="assets/sam-avatar.webp" alt="Avatar da criadora de referência" width="32" height="32">
+        <span>Guia UGC com IA</span>
+        <span class="brand-badge">Playbook</span>
+      </a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#vitrine">Vitrine de Vídeos</a>
+        <a href="#guia">Passo a Passo</a>
+        <a href="#cap-3">Personagem</a>
+        <a href="#cap-5">Voz e Vídeo</a>
+        <a href="#cap-8">Soluções</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="assets/Sam-AI-UGC-Kit.pdf" target="_blank" rel="noopener">
+          <svg class="icon"><use href="#i-download"/></svg>
+          PDF Original
+        </a>
+        <a class="btn btn-sm btn-primary" href="#guia">Começar Guia</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          Referência completa para criar sua influenciadora de IA
+        </div>
+        <h1>Crie sua criadora de <em>UGC com IA</em> do zero ao vídeo pronto</h1>
+        <p class="hero-lead">
+          O método passo a passo completo — traduzido e adaptado para português — para criar um rosto consistente, gerar clipes falados realistas no Google Flow, editar no CapCut e reutilizar sua influenciadora em dezenas de vídeos.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#guia">
+            Explorar os 8 capítulos
+            <svg class="icon"><use href="#i-arrow-right"/></svg>
+          </a>
+          <button class="btn" type="button" id="btn-watch-hero">
+            <svg class="icon"><use href="#i-play"/></svg>
+            Assistir exemplos
+          </button>
+          <button class="btn btn-ghost" type="button" id="btn-copy-all-hero">
+            <svg class="icon"><use href="#i-copy"/></svg>
+            Copiar 18 prompts
+          </button>
+        </div>
+
+        <div class="hero-stats" role="list">
+          <div class="hero-stat" role="listitem"><strong>8</strong><span>Capítulos</span></div>
+          <div class="hero-stat" role="listitem"><strong>27</strong><span>Passos</span></div>
+          <div class="hero-stat" role="listitem"><strong>18</strong><span>Prompts</span></div>
+          <div class="hero-stat" role="listitem"><strong>6</strong><span>Vídeos Reais</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showcase -->
+    <section class="showcase-section" id="vitrine" aria-labelledby="vitrine-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="vitrine-title">Vitrine de Referência</h2>
+            <p>Passe o mouse para pré-visualizar ou clique em qualquer vídeo para assistir com som em tela cheia.</p>
+          </div>
+        </div>
+        <div class="showcase-grid" id="showcase-grid">
+          <!-- Renderizado via app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Guide -->
+    <section class="guide-section" id="guia" aria-labelledby="guia-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="guia-title">Faça seu primeiro vídeo UGC com IA</h2>
+            <p>UGC com IA parece um vídeo gravado por alguém para as redes sociais — mas você cria a pessoa e a voz com IA. Siga a ordem para transformar um único retrato em dois clipes falados, montar os cortes e legendar.</p>
+          </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="guide-toolbar">
+          <div class="progress-summary">
+            <div class="progress-ring-wrap">
+              <svg class="progress-ring" viewBox="0 0 36 36">
+                <circle class="track" cx="18" cy="18" r="15.9155"/>
+                <circle class="fill" id="global-ring" cx="18" cy="18" r="15.9155"/>
+              </svg>
+              <span class="progress-pct" id="global-pct">0%</span>
+            </div>
+            <div class="progress-text">
+              <strong><span id="done-count">0</span> de 27 passos concluídos</strong>
+              <span>Seu checklist e roteiro ficam salvos automaticamente neste navegador.</span>
+            </div>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="lang-switch" role="group" aria-label="Idioma dos prompts">
+              <button type="button" class="active" data-global-lang="pt">Prompts PT</button>
+              <button type="button" data-global-lang="en">Originais EN</button>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-resume">Começar</button>
+            <button type="button" class="btn btn-sm" id="btn-expand-all">Recolher tudo</button>
+            <button type="button" class="btn btn-sm" id="btn-copy-all">
+              <svg class="icon"><use href="#i-copy"/></svg>
+              Copiar todos
+            </button>
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-print" title="Imprimir ou salvar como PDF">
+              <svg class="icon"><use href="#i-print"/></svg>
+              Imprimir
+            </button>
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-reset" title="Zerar progresso salvo">
+              <svg class="icon"><use href="#i-rotate"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="done-banner" id="done-banner" hidden>
+          <div>
+            <strong>Parabéns! Todos os 27 passos foram concluídos.</strong>
+            <span>Você já tem o fluxo completo para produzir e escalar vídeos da sua influenciadora de IA.</span>
+          </div>
+          <a class="btn btn-sm btn-primary" href="#cap-7">Reutilizar criadora</a>
+        </div>
+
+        <div class="guide-layout">
+          <!-- Sidebar -->
+          <aside class="guide-sidebar" aria-label="Índice dos capítulos">
+            <div class="sidebar-label">Capítulos do Playbook</div>
+            <ul class="chapter-nav" id="chapter-nav">
+              <li><a href="#cap-1" data-nav="cap-1"><span class="nav-num">01</span><span class="nav-title">Configure seu primeiro vídeo</span><span class="nav-count" data-nav-count="cap-1">0/3</span></a></li>
+              <li><a href="#cap-2" data-nav="cap-2"><span class="nav-num">02</span><span class="nav-title">Escreva o roteiro</span><span class="nav-count" data-nav-count="cap-2">0/3</span></a></li>
+              <li><a href="#cap-3" data-nav="cap-3"><span class="nav-num">03</span><span class="nav-title">Crie um personagem consistente</span><span class="nav-count" data-nav-count="cap-3">0/4</span></a></li>
+              <li><a href="#cap-4" data-nav="cap-4"><span class="nav-num">04</span><span class="nav-title">Prepare o cenário</span><span class="nav-count" data-nav-count="cap-4">0/3</span></a></li>
+              <li><a href="#cap-5" data-nav="cap-5"><span class="nav-num">05</span><span class="nav-title">Faça a criadora falar</span><span class="nav-count" data-nav-count="cap-5">0/5</span></a></li>
+              <li><a href="#cap-6" data-nav="cap-6"><span class="nav-num">06</span><span class="nav-title">Edite o vídeo no CapCut</span><span class="nav-count" data-nav-count="cap-6">0/4</span></a></li>
+              <li><a href="#cap-7" data-nav="cap-7"><span class="nav-num">07</span><span class="nav-title">Poste e reutilize sua criadora</span><span class="nav-count" data-nav-count="cap-7">0/4</span></a></li>
+              <li><a href="#cap-8" data-nav="cap-8"><span class="nav-num">08</span><span class="nav-title">Corrija problemas comuns</span><span class="nav-count" data-nav-count="cap-8">0/1</span></a></li>
+            </ul>
+            <div class="sidebar-footer">
+              <a class="btn btn-sm btn-ghost" href="assets/Sam-AI-UGC-Kit.pdf" target="_blank" rel="noopener">
+                <svg class="icon"><use href="#i-download"/></svg>
+                Baixar PDF Original (EN)
+              </a>
+            </div>
+          </aside>
+
+          <!-- Chapters -->
+          <div class="chapters-stack">
+
+            <!-- ================= CAPÍTULO 01 ================= -->
+            <section class="chapter-card" id="cap-1" data-chapter>
+              <button class="chapter-header" type="button" aria-expanded="true" aria-controls="body-cap-1">
+                <div class="chapter-header-left">
+                  <span class="chapter-num">01</span>
+                  <div class="chapter-title-wrap">
+                    <h3>Configure seu primeiro vídeo</h3>
+                    <p>Use o Google Flow para gerar os clipes e o CapCut para a edição.</p>
+                  </div>
+                </div>
+                <div class="chapter-header-right">
+                  <span class="chapter-badge" data-chapter-count>0/3</span>
+                  <svg class="icon chapter-chevron"><use href="#i-chevron"/></svg>
+                </div>
+              </button>
+              <div class="chapter-body" id="body-cap-1">
+
+                <!-- Passo 1 -->
+                <article class="step-card" id="passo-1">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="1">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 01</span>
+                      <h4>Inicie um projeto no Google Flow</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Abra o <strong>Google Flow</strong>, crie um novo projeto e escolha <strong>Imagem (Image)</strong>. Procure pelo modelo <strong>Nano Banana</strong>. Você vai usá-lo para criar um único retrato e, depois, transformar esse retrato em dois clipes falados na aba <strong>Vídeo (Video)</strong>.</p>
+                    <p>Esta é a estrutura de edição que vamos construir: primeiro o rosto dela fazendo a pergunta, depois uma imagem mostrando os diferentes ângulos e, por fim, o retorno para o rosto dela.</p>
+                    <div class="storyboard-grid">
+                      <div class="storyboard-item" data-lightbox-img="assets/showcase/ugc-3.webp" data-lightbox-caption="1 · Pergunta — Rosto da criadora fazendo o gancho inicial">
+                        <img src="assets/showcase/ugc-3.webp" alt="Criadora fazendo a pergunta inicial" loading="lazy">
+                        <div class="storyboard-caption">1 · Perguntar <span>Clipe 1</span></div>
+                      </div>
+                      <div class="storyboard-item" data-lightbox-img="assets/sam-character-sheet.webp" data-lightbox-caption="2 · Mostrar — Folha de personagem com os seis ângulos">
+                        <img src="assets/sam-character-sheet.webp" alt="Todos os seis ângulos da personagem" loading="lazy">
+                        <div class="storyboard-caption">2 · Mostrar <span>6 ângulos</span></div>
+                      </div>
+                      <div class="storyboard-item" data-lightbox-img="assets/showcase/ugc-1.webp" data-lightbox-caption="3 · Retorno — Volta para o rosto concluindo a resposta">
+                        <img src="assets/showcase/ugc-1.webp" alt="Retorno para o rosto da criadora" loading="lazy">
+                        <div class="storyboard-caption">3 · Retornar <span>Clipe 2</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Passo 2 -->
+                <article class="step-card" id="passo-2">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="2">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 02</span>
+                      <h4>Deixe seus arquivos organizados para o CapCut</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Crie uma pasta exclusiva para este vídeo. Até o passo 19 você precisará ter três arquivos nela prontos para importar no CapCut. Salve a imagem da grade de ângulos como <strong>“Folha”</strong> (<em>Sheet</em>) e os dois vídeos como <strong>“Pergunta”</strong> (<em>Question</em>) e <strong>“Resposta”</strong> (<em>Answer</em>).</p>
+                    <div class="chips-row">
+                      <span class="chip"><strong>IMG</strong> Folha (Sheet)</span>
+                      <span class="chip"><strong>MP4</strong> Pergunta (Question)</span>
+                      <span class="chip"><strong>MP4</strong> Resposta (Answer)</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Passo 3 -->
+                <article class="step-card" id="passo-3">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="3">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 03</span>
+                      <h4>Verifique o custo em créditos antes de gerar</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>O Google Flow mostra o custo de cada geração em créditos. Confira o valor para um clipe curto e reserve créditos suficientes para as duas falas. Se houver uma opção de rascunho (<em>draft</em>), use-a primeiro para testar a fala inicial.</p>
+                    <div class="tip-box">
+                      <strong>Dica para o primeiro teste:</strong> use o exemplo pronto do guia para dominar o fluxo. Os prompts marcados como <strong>Chat</strong> servem para usar no seu assistente de escrita quando quiser criar sobre o seu próprio tema — basta trocar o que estiver entre <code>[colchetes]</code> pelos seus detalhes.
+                    </div>
+                  </div>
+                </article>
+
+              </div>
+            </section>
+
+            <!-- ================= CAPÍTULO 02 ================= -->
+            <section class="chapter-card" id="cap-2" data-chapter>
+              <button class="chapter-header" type="button" aria-expanded="true" aria-controls="body-cap-2">
+                <div class="chapter-header-left">
+                  <span class="chapter-num">02</span>
+                  <div class="chapter-title-wrap">
+                    <h3>Escreva o roteiro</h3>
+                    <p>Dê para a criadora apenas uma pergunta e uma resposta direta.</p>
+                  </div>
+                </div>
+                <div class="chapter-header-right">
+                  <span class="chapter-badge" data-chapter-count>0/3</span>
+                  <svg class="icon chapter-chevron"><use href="#i-chevron"/></svg>
+                </div>
+              </button>
+              <div class="chapter-body" id="body-cap-2">
+
+                <!-- Passo 4 -->
+                <article class="step-card" id="passo-4">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="4">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 04</span>
+                      <h4>Escolha uma única pergunta</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Comece por algo que você consiga <strong>mostrar na tela</strong>. Neste exemplo, a pergunta é como manter o mesmo rosto em todos os clipes. Vamos mostrar a mesma pessoa em três ângulos para que quem assiste veja o resultado na hora.</p>
+                    <figure class="prompt-card" data-prompt-id="p1"
+                      data-pt="Aqui estão perguntas que as pessoas fazem sobre [tema]: [cole alguns comentários]. Agrupe perguntas parecidas. Escolha uma que eu consiga responder com um único exemplo visual na tela. Escreva a abertura do jeito natural que alguém realmente perguntaria. Deixe de fora nomes e @usuários."
+                      data-en="Here are questions people ask about [topic]: [paste a few comments]. Group similar questions. Pick one I can answer with a single example on screen. Write the opening the way someone would actually ask it. Leave out names and usernames.">
+                      <div class="prompt-head">
+                        <div class="prompt-meta"><span class="prompt-tag">Chat</span> Prompt 01 · Encontrar uma abertura</div>
+                        <div class="prompt-actions">
+                          <div class="mini-lang"><button type="button" class="active" data-set-lang="pt">PT</button><button type="button" data-set-lang="en">EN</button></div>
+                          <button type="button" class="btn-copy" data-copy-prompt="p1"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar</span></button>
+                        </div>
+                      </div>
+                      <pre></pre>
+                    </figure>
+                  </div>
+                </article>
+
+                <!-- Passo 5 -->
+                <article class="step-card" id="passo-5">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="5">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 05</span>
+                      <h4>Divida o roteiro em dois clipes</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Leia cada frase em voz alta e cronometre o tempo. Dê a cada clipe folga suficiente para a frase inteira mais uma breve respiração no final.</p>
+
+                    <div class="script-editor">
+                      <div class="script-editor-head">
+                        <strong>Editor Interativo de Roteiro (atualiza os prompts 10, 11 e 15)</strong>
+                        <button type="button" class="btn btn-sm btn-ghost" id="btn-restore-script" hidden>Restaurar exemplo</button>
+                      </div>
+                      <p class="script-editor-note">Edite qualquer uma das falas abaixo com o roteiro da sua influenciadora. Os prompts de vídeo e de legenda serão atualizados automaticamente e salvos neste dispositivo.</p>
+                      <div class="script-fields">
+                        <div class="script-field">
+                          <label for="script-q">Clipe 1 · Pergunta</label>
+                          <textarea id="script-q" maxlength="220"></textarea>
+                        </div>
+                        <div class="script-field">
+                          <label for="script-a">Clipe 2 · Resposta</label>
+                          <textarea id="script-a" maxlength="220"></textarea>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Passo 6 -->
+                <article class="step-card" id="passo-6">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="6">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 06</span>
+                      <h4>Deixe com a sua cara (tom natural)</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Corte qualquer introdução antes da pergunta. Se você tropeçar ao ler uma frase, fale como se estivesse contando para um amigo e use exatamente as palavras que saírem. Se usar seu próprio roteiro, confirme que os dois prompts de vídeo e as legendas estão idênticos a ele.</p>
+                    <figure class="prompt-card" data-prompt-id="p2"
+                      data-pt="Meu tema é [tema]. A pergunta é [pergunta]. A resposta que consigo mostrar na tela é [uma coisa específica]. Escreva duas falas curtas para serem ditas em vídeo. Faça a pergunta na primeira e responda na segunda. Use palavras do dia a dia. Coloque cada fala separada em uma linha para eu colar em clipes diferentes."
+                      data-en="My topic is [topic]. The question is [question]. The answer I can show is [one specific thing]. Write two short spoken lines. Ask the question in the first and answer it in the second. Use everyday words. Put each line on its own so I can paste them into separate clips.">
+                      <div class="prompt-head">
+                        <div class="prompt-meta"><span class="prompt-tag">Chat</span> Prompt 02 · Escrever sua própria versão</div>
+                        <div class="prompt-actions">
+                          <div class="mini-lang"><button type="button" class="active" data-set-lang="pt">PT</button><button type="button" data-set-lang="en">EN</button></div>
+                          <button type="button" class="btn-copy" data-copy-prompt="p2"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar</span></button>
+                        </div>
+                      </div>
+                      <pre></pre>
+                    </figure>
+                  </div>
+                </article>
+
+              </div>
+            </section>
+
+            <!-- ================= CAPÍTULO 03 ================= -->
+            <section class="chapter-card" id="cap-3" data-chapter>
+              <button class="chapter-header" type="button" aria-expanded="true" aria-controls="body-cap-3">
+                <div class="chapter-header-left">
+                  <span class="chapter-num">03</span>
+                  <div class="chapter-title-wrap">
+                    <h3>Crie um personagem consistente</h3>
+                    <p>Gere o retrato principal e salve os ângulos que você vai reutilizar em todos os vídeos.</p>
+                  </div>
+                </div>
+                <div class="chapter-header-right">
+                  <span class="chapter-badge" data-chapter-count>0/4</span>
+                  <svg class="icon chapter-chevron"><use href="#i-chevron"/></svg>
+                </div>
+              </button>
+              <div class="chapter-body" id="body-cap-3">
+
+                <!-- Passo 7 -->
+                <article class="step-card" id="passo-7">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="7">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 07</span>
+                      <h4>Gere o seu primeiro retrato</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>No Google Flow, selecione <strong>Imagem (Image)</strong>, defina a proporção para <strong>9:16 (vertical)</strong> e cole o prompt abaixo. Gere um retrato e fique com ele apenas se os olhos estiverem nítidos e a boca inteira visível.</p>
+                    <figure class="prompt-card" data-prompt-id="p3"
+                      data-pt="Foto vertical 9:16 de uma mulher fictícia de cerca de 25 anos. Cabelo escuro longo repartido ao meio, sobrancelhas escuras, blusa preta assimétrica. Enquadre-a do peito para cima, olhando para uma lente grande-angular na altura dos olhos. Luz natural suave vinda de uma janela à esquerda da imagem. Parede clara lisa, alguns fios de cabelo soltos, textura real de pele visível. Boca relaxada, mãos fora do enquadramento. Sem texto e sem filtro de beleza."
+                      data-en="Vertical 9:16 photo of a fictional woman in her mid-twenties. Long dark hair parted in the middle, dark brows, black asymmetric top. Frame her from the chest up, looking into a wide lens at eye level. Soft daylight from a window on the left of the picture. Plain light wall, a few flyaway hairs, visible skin texture. Relaxed mouth, hands out of view. No text or beauty filter.">
+                      <div class="prompt-head">
+                        <div class="prompt-meta"><span class="prompt-tag">Imagem</span> Prompt 03 · Criar o rosto</div>
+                        <div class="prompt-actions">
+                          <div class="mini-lang"><button type="button" class="active" data-set-lang="pt">PT</button><button type="button" data-set-lang="en">EN</button></div>
+                          <button type="button" class="btn-copy" data-copy-prompt="p3"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar</span></button>
+                        </div>
+                      </div>
+                      <pre></pre>
+                    </figure>
+                  </div>
+                </article>
+
+                <!-- Passo 8 -->
+                <article class="step-card" id="passo-8">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="8">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 08</span>
+                      <h4>Escolha o rosto definitivo para manter</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Salve o retrato em tamanho original como <strong>“Criadora”</strong> (<em>Creator</em>). Sempre compare a linha do cabelo, os olhos e o maxilar com essa imagem quando mudar de ângulo. Se algum traço insistir em mudar, use o prompt abaixo com a foto anexada para descrevê-lo com precisão.</p>
+                    <div class="tip-box">
+                      <strong>Alternativa no Higgsfield:</strong> se você já usa o Higgsfield, também pode testar o modelo <strong>Soul 2.0</strong> em <strong>9:16</strong> e <strong>2K</strong> com o <strong>Enhance Prompt desligado</strong> — isso impede que o aplicativo reescreva sua descrição.
+                    </div>
+                    <div class="storyboard-grid">
+                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-1.webp" data-lightbox-caption="Ângulo Frontal — Referência principal">
+                        <img src="assets/showcase/ugc-1.webp" alt="Ângulo frontal da criadora" loading="lazy">
+                        <div class="storyboard-caption">Frente <span>Referência</span></div>
+                      </div>
+                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-5.webp" data-lightbox-caption="Ângulo Perfil — Conferência de nariz e maxilar">
+                        <img src="assets/showcase/ugc-5.webp" alt="Ângulo de perfil" loading="lazy">
+                        <div class="storyboard-caption">Perfil <span>Contorno</span></div>
+                      </div>
+                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-3.webp" data-lightbox-caption="Leve giro — Ideal para o segundo clipe">
+                        <img src="assets/showcase/ugc-3.webp" alt="Ângulo em leve giro" loading="lazy">
+                        <div class="storyboard-caption">Leve giro <span>Pose 2</span></div>
+                      </div>
+                    </div>
+                    <figure class="prompt-card" data-prompt-id="p4"
+                      data-pt="Olhe o retrato anexado. Descreva a divisão do cabelo, formato das sobrancelhas, olhos, maxilar e decote em cinco linhas curtas. Use esquerda e direita exatamente como eu vejo na foto. Pule qualquer detalhe que não dê para ver com clareza."
+                      data-en="Look at the attached portrait. Describe the hair part, brow shape, eyes, jaw and neckline in five short lines. Use left and right as I see them in the photo. Skip anything you can’t see clearly.">
+                      <div class="prompt-head">
+                        <div class="prompt-meta"><span class="prompt-tag">Chat com foto</span> Prompt 04 · Descrever o rosto</div>
+                        <div class="prompt-actions">
+                          <div class="mini-lang"><button type="button" class="active" data-set-lang="pt">PT</button><button type="button" data-set-lang="en">EN</button></div>
+                          <button type="button" class="btn-copy" data-copy-prompt="p4"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar</span></button>
+                        </div>
+                      </div>
+                      <pre></pre>
+                    </figure>
+                  </div>
+                </article>
+
+                <!-- Passo 9 -->
+                <article class="step-card" id="passo-9">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="9">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 09</span>
+                      <h4>Crie a folha de personagem (Character Sheet)</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Anexe a foto <strong>“Criadora”</strong> no editor de imagens. Escolha a proporção horizontal <strong>4:3</strong> e cole o prompt abaixo. Salve o resultado como <strong>“Folha”</strong> (<em>Sheet</em>) — você vai exibir essa imagem durante a resposta do vídeo.</p>
+                    <p>Verifique a fileira superior para garantir que a roupa não mudou. Use a fileira inferior para comparar o rosto e o cabelo nos três ângulos.</p>
+                    <figure class="sheet-figure" data-lightbox-img="assets/sam-character-sheet.webp" data-lightbox-caption="Folha de Personagem — A mesma criadora em seis ângulos com blusa preta e jeans escuro">
+                      <img src="assets/sam-character-sheet.webp" alt="A mesma criadora mostrada em seis ângulos usando blusa preta e jeans escuro" width="2000" height="1497" loading="lazy">
+                      <figcaption>
+                        <span>Referência original: 6 ângulos consistentes (fileira superior: corpo inteiro; fileira inferior: rosto)</span>
+                        <strong>Clique para ampliar</strong>
+                      </figcaption>
+                    </figure>
+                    <figure class="prompt-card" data-prompt-id="p5"
+                      data-pt="Use a adulta do meu retrato em todas as seis vistas. Crie uma imagem 4:3 com três colunas e duas fileiras sobre um fundo claro neutro. Fileira superior: corpo inteiro de frente, de lado e de costas. Fileira inferior: rosto de frente, perfil esquerdo e meio girado para a direita. Mantenha o cabelo, a blusa preta e o jeans escuro consistentes. Iluminação uniforme, sem textos, rótulos ou bordas."
+                      data-en="Use the adult in my portrait for all six views. Make a 4:3 image with three columns and two rows on a pale background. Top row: full body from the front, side and back. Bottom row: face from the front, left profile and halfway turned to the right. Keep her hair, black top and dark jeans consistent. Even light, no labels or borders.">
+                      <div class="prompt-head">
+                        <div class="prompt-meta"><span class="prompt-tag">Imagem</span> Prompt 05 · Criar seis ângulos</div>
+                        <div class="prompt-actions">
+                          <div class="mini-lang"><button type="button" class="active" data-set-lang="pt">PT</button><button type="button" data-set-lang="en">EN</button></div>
+                          <button type="button" class="btn-copy" data-copy-prompt="p5"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar</span></button>
+                        </div>
+                      </div>
+                      <pre></pre>
+                    </figure>
+                  </div>
+                </article>
+
+                <!-- Passo 10 -->
+                <article class="step-card" id="passo-10">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="10">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 10</span>
+                      <h4>Salve um ângulo separado por cena</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Recorte o retrato inferior direito da <strong>“Folha”</strong> e salve como <strong>“Giro”</strong> (<em>Turn</em>). Se o rosto parecer um pouco diferente do original, anexe <strong>“Criadora”</strong> como primeira foto e o recorte como segunda foto, e use o prompt abaixo para corrigir.</p>
+                    <figure class="prompt-card" data-prompt-id="p6"
+                      data-pt="Use a foto 1 para a pessoa e a roupa. Use a foto 2 apenas para o ângulo da cabeça. Retorne um retrato vertical do peito para cima. Mantenha o rosto, a linha do cabelo e o decote da foto 1. Apenas uma pessoa, sem grade."
+                      data-en="Use photo 1 for the person and outfit. Use photo 2 only for the angle of the head. Return one vertical chest-up portrait. Keep the face, hairline and neckline from photo 1. One person, no grid.">
+                      <div class="prompt-head">
+                        <div class="prompt-meta"><span class="prompt-tag">Edição de Imagem</span> Prompt 06 · Ajustar um ângulo diferente</div>
+                        <div class="prompt-actions">
+                          <div class="mini-lang"><button type="button" class="active" data-set-lang="pt">PT</button><button type="button" data-set-lang="en">EN</button></div>
+                          <button type="button" class="btn-copy" data-copy-prompt="p6"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar</span></button>
+                        </div>
+                      </div>
+                      <pre></pre>
+                    </figure>
+                  </div>
+                </article>
+
+              </div>
+            </section>
+
+            <!-- ================= CAPÍTULO 04 ================= -->
+            <section class="chapter-card" id="cap-4" data-chapter>
+              <button class="chapter-header" type="button" aria-expanded="true" aria-controls="body-cap-4">
+                <div class="chapter-header-left">
+                  <span class="chapter-num">04</span>
+                  <div class="chapter-title-wrap">
+                    <h3>Prepare o cenário</h3>
+                    <p>Salve duas imagens iniciais com o mesmo rosto, mesma luz e mesmo ambiente.</p>
+                  </div>
+                </div>
+                <div class="chapter-header-right">
+                  <span class="chapter-badge" data-chapter-count>0/3</span>
+                  <svg class="icon chapter-chevron"><use href="#i-chevron"/></svg>
+                </div>
+              </button>
+              <div class="chapter-body" id="body-cap-4">
+
+                <!-- Passo 11 -->
+                <article class="step-card" id="passo-11">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="11">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 11</span>
+                      <h4>Escolha um ambiente que combine com a fala</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Aqui usamos uma mesa perto de uma janela para as duas falas — isso mantém o rosto bem iluminado e fácil de ver. Para uma demonstração de produto, enquadre um pouco mais aberto para que a criadora consiga levantar o item até a câmera.</p>
+                    <div class="storyboard-grid">
+                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-6.webp" data-lightbox-caption="Selfie sentada em casa — Enquadramento próximo e natural">
+                        <img src="assets/showcase/ugc-6.webp" alt="Selfie sentada" loading="lazy">
+                        <div class="storyboard-caption">Selfie sentada <span>Em casa</span></div>
+                      </div>
+                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-2.webp" data-lightbox-caption="Produto em cena — Enquadramento mais aberto para segurar itens">
+                        <img src="assets/showcase/ugc-2.webp" alt="Produto em cena" loading="lazy">
+                        <div class="storyboard-caption">Produto em cena <span>Demo</span></div>
+                      </div>
+                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-5.webp" data-lightbox-caption="Na rua — Dinâmico com fundo urbano real">
+                        <img src="assets/showcase/ugc-5.webp" alt="Vídeo na rua" loading="lazy">
+                        <div class="storyboard-caption">Na rua <span>Externo</span></div>
+                      </div>
+                    </div>
+                    <figure class="prompt-card" data-prompt-id="p7"
+                      data-pt="Estou fazendo um vídeo vertical sobre [tema]. Esta é a fala: [fala]. Sugira um lugar comum do dia a dia para dizer isso. Descreva onde a câmera fica posicionada, de que lado vem a luz e um detalhe de fundo que eu possa manter no próximo clipe."
+                      data-en="I’m making a vertical video about [topic]. Here’s the line: [line]. Suggest one everyday place to say it. Describe where the camera sits, which side the light comes from and one background detail I can keep in the next clip.">
+                      <div class="prompt-head">
+                        <div class="prompt-meta"><span class="prompt-tag">Chat</span> Prompt 07 · Planejar a cena</div>
+                        <div class="prompt-actions">
+                          <div class="mini-lang"><button type="button" class="active" data-set-lang="pt">PT</button><button type="button" data-set-lang="en">EN</button></div>
+                          <button type="button" class="btn-copy" data-copy-prompt="p7"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar</span></button>
+                        </div>
+                      </div>
+                      <pre></pre>
+                    </figure>
+                  </div>
+                </article>
+
+                <!-- Passo 12 -->
+                <article class="step-card" id="passo-12">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="12">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 12</span>
+                      <h4>Crie a imagem inicial do primeiro vídeo</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>No Flow, anexe <strong>“Criadora”</strong> no editor de imagens. Gere uma foto vertical com este prompt e salve como <strong>“Início 1”</strong> (<em>Start 1</em>). Se um celular aparecer na mão dela por engano, descreva apenas a lente e a distância sem mencionar a palavra “celular” ou “aparelho”.</p>
+                    <figure class="prompt-card" data-prompt-id="p8"
+                      data-pt="Mantenha a pessoa, o cabelo e a roupa do retrato anexado. Sente-a em uma mesa com uma janela à esquerda de quem vê e uma cadeira atrás dela. Lente frontal grande-angular na altura dos olhos, a um braço de distância. Enquadramento do peito para cima, olhos na lente, boca visível. Deixe espaço acima da cabeça dela. Vertical 9:16, sem nenhum texto na tela."
+                      data-en="Keep the person, hair and clothes in the attached portrait. Seat her at a desk with a window on the viewer’s left and a chair behind her. Wide front-facing lens at eye level, an arm’s length away. Chest-up framing, eyes on the lens, mouth visible. Leave space above her head. Vertical 9:16, no writing on screen.">
+                      <div class="prompt-head">
+                        <div class="prompt-meta"><span class="prompt-tag">Edição de Imagem</span> Prompt 08 · Colocar a criadora na mesa</div>
+                        <div class="prompt-actions">
+                          <div class="mini-lang"><button type="button" class="active" data-set-lang="pt">PT</button><button type="button" data-set-lang="en">EN</button></div>
+                          <button type="button" class="btn-copy" data-copy-prompt="p8"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar</span></button>
+                        </div>
+                      </div>
+                      <pre></pre>
+                    </figure>
+                  </div>
+                </article>
+
+                <!-- Passo 13 -->
+                <article class="step-card" id="passo-13">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="13">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 13</span>
+                      <h4>Crie uma segunda pose inicial</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Edite <strong>“Início 1”</strong> usando o prompt abaixo. Use a foto <strong>“Giro”</strong> para conferir o ângulo. Salve o resultado como <strong>“Início 2”</strong> (<em>Start 2</em>). Alterne rapidamente entre as duas imagens: a cabeça dela deve se mover levemente enquanto a cadeira, a janela e a roupa ficam exatamente no mesmo lugar.</p>
+                    <div class="chips-row">
+                      <span class="chip"><strong>Manter:</strong> Rosto, roupa, luz e câmera</span>
+                      <span class="chip"><strong>Mudar:</strong> Olhar ou posição da cabeça</span>
+                    </div>
+
+                    <div class="video-ref-card">
+                      <button type="button" class="video-ref-thumb" data-open-video="assets/showcase/ugc-2.mp4" aria-label="Assistir exemplo Café gelado">
+                        <img src="assets/showcase/ugc-2.webp" alt="Exemplo Café gelado" loading="lazy">
+                        <span class="mini-play"><svg class="icon"><use href="#i-play"/></svg></span>
+                      </button>
+                      <div class="video-ref-text">
+                        <strong>Assistir exemplo · Café gelado (0:15)</strong>
+                        Repare como o copo fica abaixo do queixo dela. Se sua criadora segurar algum objeto ou produto, mantenha a boca livre para que quem assiste consiga ver a fala.
+                      </div>
+                      <button type="button" class="btn btn-sm" data-open-video="assets/showcase/ugc-2.mp4">
+                        <svg class="icon"><use href="#i-play"/></svg> Assistir
+                      </button>
+                    </div>
+
+                    <figure class="prompt-card" data-prompt-id="p9"
+                      data-pt="Mantenha exatamente este ambiente, iluminação, enquadramento e pessoa. Vire a cabeça dela levemente para a esquerda dela, mantendo os olhos na lente. Deixe os ombros, o cabelo, a roupa e a câmera onde estão. Retorne uma imagem 9:16."
+                      data-en="Keep this exact room, lighting, framing and person. Turn her head slightly to her left, keeping her eyes on the lens. Leave the shoulders, hair, clothes and camera where they are. Return one 9:16 image.">
+                      <div class="prompt-head">
+                        <div class="prompt-meta"><span class="prompt-tag">Edição de Imagem</span> Prompt 09 · Mudar apenas a pose</div>
+                        <div class="prompt-actions">
+                          <div class="mini-lang"><button type="button" class="active" data-set-lang="pt">PT</button><button type="button" data-set-lang="en">EN</button></div>
+                          <button type="button" class="btn-copy" data-copy-prompt="p9"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar</span></button>
+                        </div>
+                      </div>
+                      <pre></pre>
+                    </figure>
+                  </div>
+                </article>
+
+              </div>
+            </section>
+
+            <!-- ================= CAPÍTULO 05 ================= -->
+            <section class="chapter-card" id="cap-5" data-chapter>
+              <button class="chapter-header" type="button" aria-expanded="true" aria-controls="body-cap-5">
+                <div class="chapter-header-left">
+                  <span class="chapter-num">05</span>
+                  <div class="chapter-title-wrap">
+                    <h3>Faça a criadora falar</h3>
+                    <p>Gere o clipe da pergunta e o clipe da resposta mantendo a mesma voz.</p>
+                  </div>
+                </div>
+                <div class="chapter-header-right">
+                  <span class="chapter-badge" data-chapter-count>0/5</span>
+                  <svg class="icon chapter-chevron"><use href="#i-chevron"/></svg>
+                </div>
+              </button>
+              <div class="chapter-body" id="body-cap-5">
+
+                <!-- Passo 14 -->
+                <article class="step-card" id="passo-14">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="14">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 14</span>
+                      <h4>Gere a primeira fala no Google Flow</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>No Flow, mude para a aba <strong>Vídeo (Video)</strong>. Escolha <strong>Omni Flash</strong> se disponível. Adicione <strong>“Início 1”</strong> como imagem inicial. Selecione <strong>9:16</strong> e uma duração compatível com o tempo que você cronometrou no passo 5.</p>
+                    <p>Ative o som. Cole o primeiro prompt de vídeo e gere um take. Para o exemplo, teste 6 segundos se essa opção estiver disponível.</p>
+                    <div class="chips-row">
+                      <span class="chip"><strong>Entrada:</strong> Início 1</span>
+                      <span class="chip"><strong>Formato:</strong> 9:16 vertical</span>
+                      <span class="chip"><strong>Áudio:</strong> Fala ativada</span>
+                    </div>
+                    <figure class="prompt-card" data-prompt-id="p10" data-uses-script="true"
+                      data-pt="Comece com a imagem anexada. Ela olha para a lente e pergunta: “{{Q}}” Diga uma única vez, como uma pergunta para uma amiga. Levante levemente uma sobrancelha e faça uma pausa. Um único plano vertical contínuo. Voz acolhedora e relaxada em ritmo de conversa. Ambiente silencioso, sem música e sem legendas."
+                      data-en="Start with the attached image. She looks into the lens and asks, “{{Q}}” Say it once, like a question to a friend. Lift one eyebrow slightly, then pause. One continuous vertical shot. Warm, relaxed voice at a conversational pace. Quiet room, no music or captions.">
+                      <div class="prompt-head">
+                        <div class="prompt-meta"><span class="prompt-tag">Vídeo com som</span> Prompt 10 · Clipe 1 (Pergunta)</div>
+                        <div class="prompt-actions">
+                          <div class="mini-lang"><button type="button" class="active" data-set-lang="pt">PT</button><button type="button" data-set-lang="en">EN</button></div>
+                          <button type="button" class="btn-copy" data-copy-prompt="p10"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar</span></button>
+                        </div>
+                      </div>
+                      <pre></pre>
+                    </figure>
+                  </div>
+                </article>
+
+                <!-- Passo 15 -->
+                <article class="step-card" id="passo-15">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="15">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 15</span>
+                      <h4>Revise o primeiro take</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Assista uma vez <strong>com som</strong>: ela pronunciou todas as palavras corretamente? Assista de novo <strong>no mudo</strong>: os olhos e a boca parecem naturais? Baixe o melhor take como <strong>“Pergunta”</strong> (<em>Question</em>). Você vai usar esse vídeo como referência de voz para a resposta.</p>
+                  </div>
+                </article>
+
+                <!-- Passo 16 -->
+                <article class="step-card" id="passo-16">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="16">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 16</span>
+                      <h4>Use o primeiro clipe para guiar o segundo</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Inicie uma nova geração de vídeo. Se a ferramenta permitir anexar um vídeo de referência, adicione <strong>“Pergunta”</strong> para ela ouvir a voz da criadora. Adicione <strong>“Início 2”</strong> como imagem inicial se puder usar os dois juntos.</p>
+                    <p>Se houver apenas espaço para imagem, use <strong>“Início 2”</strong>. Escolha uma duração que caiba a resposta inteira, cole o prompt abaixo e salve o vídeo como <strong>“Resposta”</strong> (<em>Answer</em>).</p>
+                    <div class="chips-row">
+                      <span class="chip"><strong>Voz:</strong> Pergunta</span>
+                      <span class="chip"><strong>Imagem:</strong> Início 2</span>
+                      <span class="chip"><strong>Salvar como:</strong> Resposta</span>
+                    </div>
+                    <figure class="prompt-card" data-prompt-id="p11" data-uses-script="true"
+                      data-pt="Continue com a mesma pessoa, voz, ritmo, roupa e ambiente. Ela olha de volta para a lente e diz: “{{A}}” Voz acolhedora e relaxada em ritmo de conversa. Diga apenas a resposta. Mantenha a câmera parada. Faça uma pausa no final. Sem música e sem legendas."
+                      data-en="Continue with the same speaker, voice, pace, outfit and room. She looks back at the lens and says, “{{A}}” Warm, relaxed voice at a conversational pace. Say only the answer. Keep the camera still. Pause at the end. No music or captions.">
+                      <div class="prompt-head">
+                        <div class="prompt-meta"><span class="prompt-tag">Vídeo com som</span> Prompt 11 · Clipe 2 (Resposta)</div>
+                        <div class="prompt-actions">
+                          <div class="mini-lang"><button type="button" class="active" data-set-lang="pt">PT</button><button type="button" data-set-lang="en">EN</button></div>
+                          <button type="button" class="btn-copy" data-copy-prompt="p11"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar</span></button>
+                        </div>
+                      </div>
+                      <pre></pre>
+                    </figure>
+                  </div>
+                </article>
+
+                <!-- Passo 17 -->
+                <article class="step-card" id="passo-17">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="17">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 17</span>
+                      <h4>Iguale as duas vozes</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Reproduza a última palavra da pergunta e a primeira palavra da resposta em sequência. Se parecerem duas pessoas diferentes, use a mesma amostra de voz nos dois clipes quando a ferramenta permitir. Use sua própria voz ou uma voz que você tenha autorização para utilizar.</p>
+                    <figure class="prompt-card" data-prompt-id="p12"
+                      data-pt="Use a minha amostra de voz anexada para o timbre e o ritmo da falante. Diga apenas “[nova fala]”. Mantenha o mesmo sotaque e volume. Deixe de fora deste take as palavras que estavam na amostra."
+                      data-en="Use my attached voice sample for the sound and pace of the speaker. Say only “[new line]”. Keep the same accent and volume. Leave the words from the sample out of this take.">
+                      <div class="prompt-head">
+                        <div class="prompt-meta"><span class="prompt-tag">Referência de áudio</span> Prompt 12 · Manter a mesma entrega</div>
+                        <div class="prompt-actions">
+                          <div class="mini-lang"><button type="button" class="active" data-set-lang="pt">PT</button><button type="button" data-set-lang="en">EN</button></div>
+                          <button type="button" class="btn-copy" data-copy-prompt="p12"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar</span></button>
+                        </div>
+                      </div>
+                      <pre></pre>
+                    </figure>
+                  </div>
+                </article>
+
+                <!-- Passo 18 -->
+                <article class="step-card" id="passo-18">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="18">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 18</span>
+                      <h4>Escolha o que mostrar durante a resposta (ou revele um produto)</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Para este primeiro vídeo, deixe <strong>“Folha”</strong> à mão e pule para o passo 19 — você já tem tudo pronto.</p>
+                    <p>Quando quiser fazer um <strong>vídeo de produto</strong>, você pode mostrar o item exatamente na hora em que ela fala o nome dele. No <strong>Seedance 2.5</strong>, selecione o modo <strong>Reference</strong>. Anexe a foto da criadora, a foto do produto e um clipe mudo do gesto de pegar o item.</p>
+                    <ul class="step-list">
+                      <li>Use as tags que a ferramenta atribuir, mantendo cada tag junta (como <code>@image1</code>). Remova qualquer tag de arquivo que você não anexou.</li>
+                      <li>Escolha a palavra que dispara o gesto. Em “Olha o tom que eu escolhi”, use “tom”.</li>
+                    </ul>
+                    <div class="chips-row">
+                      <span class="chip"><strong>@image1:</strong> Criadora e roupa</span>
+                      <span class="chip"><strong>@image2:</strong> Foto do produto</span>
+                      <span class="chip"><strong>@video1:</strong> Movimento mudo</span>
+                    </div>
+                    <figure class="prompt-card" data-prompt-id="p13"
+                      data-pt="@image1 define a pessoa e a roupa. @image2 mostra o produto exato. Siga apenas o tempo do gesto de alcance em @video1. Comece com as mãos vazias. Diga “[fala]”. Na palavra “[palavra-chave]”, alcance abaixo do enquadramento e levante o produto até a altura do peito. Mantenha a boca livre e visível. Sem cortes, música ou legendas."
+                      data-en="@image1 sets the person and outfit. @image2 shows the exact product. Follow only the timing of the reach in @video1. Start with empty hands. Say “[line]”. On “[cue word]”, reach below the frame and lift the product to chest height. Keep the mouth clear. No cuts, music or captions.">
+                      <div class="prompt-head">
+                        <div class="prompt-meta"><span class="prompt-tag">Seedance 2.5</span> Prompt 13 · Revelar um produto</div>
+                        <div class="prompt-actions">
+                          <div class="mini-lang"><button type="button" class="active" data-set-lang="pt">PT</button><button type="button" data-set-lang="en">EN</button></div>
+                          <button type="button" class="btn-copy" data-copy-prompt="p13"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar</span></button>
+                        </div>
+                      </div>
+                      <pre></pre>
+                    </figure>
+                  </div>
+                </article>
+
+              </div>
+            </section>
+
+            <!-- ================= CAPÍTULO 06 ================= -->
+            <section class="chapter-card" id="cap-6" data-chapter>
+              <button class="chapter-header" type="button" aria-expanded="true" aria-controls="body-cap-6">
+                <div class="chapter-header-left">
+                  <span class="chapter-num">06</span>
+                  <div class="chapter-title-wrap">
+                    <h3>Edite o vídeo no CapCut</h3>
+                    <p>Faça o corte no ritmo das palavras, adicione a imagem de prova e exporte na vertical.</p>
+                  </div>
+                </div>
+                <div class="chapter-header-right">
+                  <span class="chapter-badge" data-chapter-count>0/4</span>
+                  <svg class="icon chapter-chevron"><use href="#i-chevron"/></svg>
+                </div>
+              </button>
+              <div class="chapter-body" id="body-cap-6">
+
+                <!-- Passo 19 -->
+                <article class="step-card" id="passo-19">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="19">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 19</span>
+                      <h4>Junte os dois clipes no corte certo</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Crie um projeto <strong>9:16</strong> no CapCut. Adicione <strong>“Pergunta”</strong> e depois <strong>“Resposta”</strong> na mesma trilha. Puxe a borda esquerda do primeiro clipe até o exato início da primeira palavra. Corte o silêncio entre os dois clipes até a resposta soar natural.</p>
+                    <p>Reproduza o corte de olhos fechados. Se a última palavra parecer cortada, devolva uma fração de segundo. Veja como fica uma edição de 10 segundos (siga o ritmo das palavras se o seu for mais longo):</p>
+                    <div class="capcut-timeline" aria-label="Linha do tempo de edição no CapCut">
+                      <div class="timeline-track">
+                        <div class="timeline-clip tc-q"><span>0–4s</span> Pergunta</div>
+                        <div class="timeline-clip tc-ov"><span>4–7s</span> Sobreposição (Folha)</div>
+                        <div class="timeline-clip tc-ret"><span>7–10s</span> Retorno (Rosto)</div>
+                      </div>
+                      <div class="timeline-audio">
+                        <div>Áudio: Pergunta</div>
+                        <div>Áudio: Resposta toca contínua pelos dois planos</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Passo 20 -->
+                <article class="step-card" id="passo-20">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="20">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 20</span>
+                      <h4>Coloque a imagem por cima da resposta</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Posicione a agulha na fala “com esta foto”. Adicione <strong>“Folha”</strong> como camada de sobreposição (<em>Overlay</em>) acima de <strong>“Resposta”</strong> e enquadre os três rostos de ponta a ponta na tela. Arraste a borda direita da sobreposição até “Aí eu mudo”, onde o rosto dela volta a aparecer. Mantenha o áudio de baixo intacto.</p>
+                    <p>Está usando seu próprio roteiro? Mostre o objeto ou tela que você cita no exato momento em que fala o nome. Para vídeos mais longos, planeje quatro ideias de cortes em uma única imagem antes de gerar clipes extras.</p>
+                    <figure class="prompt-card" data-prompt-id="p14"
+                      data-pt="Desenhe uma imagem de planejamento horizontal 16:9 com quatro painéis verticais lado a lado. Cada painel deve mostrar uma parte diferente desta fala: [cole a fala]. Use minha criadora e cenário anexados. Deixe cada ação fácil de entender sem precisar de legendas. Mantenha a iluminação e a roupa iguais."
+                      data-en="Draw one wide 16:9 planning image with four tall panels side by side. Each panel should show a different part of this line: [paste line]. Use my attached creator and setting. Make each action easy to read without captions. Keep the lighting and outfit the same.">
+                      <div class="prompt-head">
+                        <div class="prompt-meta"><span class="prompt-tag">Imagem</span> Prompt 14 · Planejar quatro cenas de corte</div>
+                        <div class="prompt-actions">
+                          <div class="mini-lang"><button type="button" class="active" data-set-lang="pt">PT</button><button type="button" data-set-lang="en">EN</button></div>
+                          <button type="button" class="btn-copy" data-copy-prompt="p14"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar</span></button>
+                        </div>
+                      </div>
+                      <pre></pre>
+                    </figure>
+                  </div>
+                </article>
+
+                <!-- Passo 21 -->
+                <article class="step-card" id="passo-21">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="21">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 21</span>
+                      <h4>Ajuste o ritmo e a cor</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Se ainda houver alguma pausa longa, apare primeiro. Se a entrega inteira parecer lenta, compare uma cópia em velocidade <strong>1.15×</strong> — volte ao original se a voz parecer apressada.</p>
+                    <p>Se a imagem parecer quente ou saturada demais (muito “cara de IA”), teste estes ajustes em uma cópia e compare o tom de pele com o original antes de manter:</p>
+                    <div class="chips-row">
+                      <span class="chip"><strong>Temperatura:</strong> −3</span>
+                      <span class="chip"><strong>Matiz (Tint):</strong> +2</span>
+                      <span class="chip"><strong>Saturação:</strong> −6</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Passo 22 -->
+                <article class="step-card" id="passo-22">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="22">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 22</span>
+                      <h4>Adicione legendas e exporte o vídeo</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <ul class="step-list">
+                      <li>Com os cortes finalizados, adicione legendas no CapCut. Se as legendas automáticas estiverem bloqueadas, digite as duas falas manualmente. Se alguma palavra sumir no meio de um corte, junte os clipes em um <strong>clipe composto (Compound Clip)</strong> e gere novamente.</li>
+                      <li>Revise nomes, ortografia e sincronia. Mantenha as legendas longe da boca e de qualquer texto inicial.</li>
+                      <li>Se usou rascunhos em baixa resolução, substitua pelos takes em qualidade máxima e confira o tempo de novo. Exporte em <strong>1080 × 1920</strong> e assista ao arquivo final com som.</li>
+                    </ul>
+                    <figure class="prompt-card" data-prompt-id="p15" data-uses-script="true"
+                      data-pt="Divida esta transcrição em linhas curtas de legenda fáceis de ler num relance. Mantenha todas as palavras faladas na ordem exata. Comece uma nova linha em cada pausa natural. Retorne apenas as legendas, uma linha por vez. Transcrição: {{Q}} {{A}}"
+                      data-en="Split this transcript into short caption lines I can read at a glance. Keep every spoken word in order. Start a new line at a natural pause. Return only the captions, one line at a time. Transcript: {{Q}} {{A}}">
+                      <div class="prompt-head">
+                        <div class="prompt-meta"><span class="prompt-tag">Chat</span> Prompt 15 · Quebrar as legendas</div>
+                        <div class="prompt-actions">
+                          <div class="mini-lang"><button type="button" class="active" data-set-lang="pt">PT</button><button type="button" data-set-lang="en">EN</button></div>
+                          <button type="button" class="btn-copy" data-copy-prompt="p15"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar</span></button>
+                        </div>
+                      </div>
+                      <pre></pre>
+                    </figure>
+                  </div>
+                </article>
+
+              </div>
+            </section>
+
+            <!-- ================= CAPÍTULO 07 ================= -->
+            <section class="chapter-card" id="cap-7" data-chapter>
+              <button class="chapter-header" type="button" aria-expanded="true" aria-controls="body-cap-7">
+                <div class="chapter-header-left">
+                  <span class="chapter-num">07</span>
+                  <div class="chapter-title-wrap">
+                    <h3>Poste e reutilize sua criadora</h3>
+                    <p>Guarde seus arquivos-base e produza novos vídeos em minutos com a mesma influenciadora.</p>
+                  </div>
+                </div>
+                <div class="chapter-header-right">
+                  <span class="chapter-badge" data-chapter-count>0/4</span>
+                  <svg class="icon chapter-chevron"><use href="#i-chevron"/></svg>
+                </div>
+              </button>
+              <div class="chapter-body" id="body-cap-7">
+
+                <!-- Passo 23 -->
+                <article class="step-card" id="passo-23">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="23">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 23</span>
+                      <h4>Assista duas vezes no celular antes de postar</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>No seu celular, assista uma vez <strong>no mudo</strong>: dá para ler as legendas e ver os três rostos antes da imagem sumir? Ligue o som novamente e preste atenção se há mudança brusca de voz no corte.</p>
+                    <p>Suba o vídeo salvo e escolha uma capa onde o rosto esteja bem nítido. Marque a opção de conteúdo gerado por IA exigida pela plataforma, sinalize parcerias comerciais quando houver e use apenas mídias autorizadas.</p>
+
+                    <div class="video-ref-card">
+                      <button type="button" class="video-ref-thumb" data-open-video="assets/showcase/ugc-4.mp4" aria-label="Assistir exemplo Andando e falando">
+                        <img src="assets/showcase/ugc-4.webp" alt="Exemplo Andando e falando" loading="lazy">
+                        <span class="mini-play"><svg class="icon"><use href="#i-play"/></svg></span>
+                      </button>
+                      <div class="video-ref-text">
+                        <strong>Assistir exemplo · Andando e falando (0:10)</strong>
+                        Ouça exatamente onde ela faz pausas e confira como a boca continua sempre visível mesmo quando o microfone se move.
+                      </div>
+                      <button type="button" class="btn btn-sm" data-open-video="assets/showcase/ugc-4.mp4">
+                        <svg class="icon"><use href="#i-play"/></svg> Assistir
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Passo 24 -->
+                <article class="step-card" id="passo-24">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="24">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 24</span>
+                      <h4>Guarde o clipe que funcionou</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Salve a pasta mestra com <strong>“Criadora”</strong>, <strong>“Folha”</strong>, as duas imagens iniciais e os dois clipes falados. Para testar um novo gancho de abertura, basta duplicar o projeto no CapCut e trocar só <strong>“Pergunta”</strong> — por exemplo: “Como eu mudo a pose sem perder o rosto dela?” mantendo a mesma resposta.</p>
+                    <div class="storyboard-grid">
+                      <div class="storyboard-item" data-lightbox-img="assets/showcase/ugc-1.webp" data-lightbox-caption="Arquivo-base: Rosto (Criadora)">
+                        <img src="assets/showcase/ugc-1.webp" alt="Rosto base" loading="lazy">
+                        <div class="storyboard-caption">Rosto <span>Criadora</span></div>
+                      </div>
+                      <div class="storyboard-item" data-lightbox-img="assets/showcase/ugc-3.webp" data-lightbox-caption="Arquivo-base: Ângulo (Giro / Início 2)">
+                        <img src="assets/showcase/ugc-3.webp" alt="Ângulo salvo" loading="lazy">
+                        <div class="storyboard-caption">Ângulo <span>Giro</span></div>
+                      </div>
+                      <div class="storyboard-item" data-lightbox-img="assets/sam-character-sheet.webp" data-lightbox-caption="Arquivo-base: Folha de Personagem">
+                        <img src="assets/sam-character-sheet.webp" alt="Folha de personagem" loading="lazy">
+                        <div class="storyboard-caption">Folha <span>6 vistas</span></div>
+                      </div>
+                    </div>
+                    <figure class="prompt-card" data-prompt-id="p16"
+                      data-pt="Use este clipe como exemplo para a pessoa, voz, câmera e cenário. Substitua a abertura por “[nova pergunta]”. Mantenha a entrega casual. Faça uma pausa após a pergunta para eu poder cortar direto para a resposta que já tenho."
+                      data-en="Use this clip as the example for the person, voice, camera and setting. Replace the opening with “[new question]”. Keep the delivery casual. Pause after the question so I can cut to the answer I already have.">
+                      <div class="prompt-head">
+                        <div class="prompt-meta"><span class="prompt-tag">Vídeo</span> Prompt 16 · Testar outra abertura</div>
+                        <div class="prompt-actions">
+                          <div class="mini-lang"><button type="button" class="active" data-set-lang="pt">PT</button><button type="button" data-set-lang="en">EN</button></div>
+                          <button type="button" class="btn-copy" data-copy-prompt="p16"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar</span></button>
+                        </div>
+                      </div>
+                      <pre></pre>
+                    </figure>
+                  </div>
+                </article>
+
+                <!-- Passo 25 -->
+                <article class="step-card" id="passo-25">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="25">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 25</span>
+                      <h4>Varie os formatos mantendo o mesmo rosto</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Você pode colocar exatamente o mesmo rosto em cenários diferentes. Comece sempre pelo retrato original e dê à nova cena apenas uma ação clara.</p>
+                    <div class="storyboard-grid">
+                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-2.webp" data-lightbox-caption="Formato: Demonstração de produto">
+                        <img src="assets/showcase/ugc-2.webp" alt="Demo de produto" loading="lazy">
+                        <div class="storyboard-caption">Demo de produto <span>UGC</span></div>
+                      </div>
+                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-5.webp" data-lightbox-caption="Formato: Vídeo caminhando na rua">
+                        <img src="assets/showcase/ugc-5.webp" alt="Vídeo na rua" loading="lazy">
+                        <div class="storyboard-caption">Vídeo na rua <span>Externo</span></div>
+                      </div>
+                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-4.webp" data-lightbox-caption="Formato: Falando direto para a câmera">
+                        <img src="assets/showcase/ugc-4.webp" alt="Falando para câmera" loading="lazy">
+                        <div class="storyboard-caption">Falando pra câmera <span>Microfone</span></div>
+                      </div>
+                    </div>
+                    <div class="formats-grid">
+                      <div class="format-item">
+                        <strong>Demo de app</strong>
+                        <p>Grave a tela real do aplicativo e sincronize cada toque com a frase que explica a função.</p>
+                      </div>
+                      <div class="format-item">
+                        <strong>Entrevista de rua</strong>
+                        <p>Mantenha o entrevistador fora de quadro e faça a criadora olhar levemente ao lado da lente.</p>
+                      </div>
+                      <div class="format-item">
+                        <strong>Podcast</strong>
+                        <p>Mantenha o microfone e a cadeira fixos no mesmo lugar e vire a criadora em direção ao outro convidado.</p>
+                      </div>
+                      <div class="format-item">
+                        <strong>Quadro branco</strong>
+                        <p>Defina antes o que já estará escrito no quadro e o que ela vai adicionar. Mantenha o pincel em uma só mão.</p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Passo 26 -->
+                <article class="step-card" id="passo-26">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="26">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 26</span>
+                      <h4>Teste uma cena antes de gerar o restante</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <p>Para vídeos mais longos, gere primeiro a <strong>cena mais difícil</strong>. Assim que o rosto, a voz e o ritmo funcionarem nela, use esse take aprovado para guiar todos os outros clipes.</p>
+                    <figure class="prompt-card" data-prompt-id="p17"
+                      data-pt="Divida [roteiro] em cenas curtas. Para cada cena, me dê a fala exata, uma ação, a imagem ou clipe que devo anexar e o que precisa continuar igual em relação ao plano anterior. Marque qual cena devo testar primeiro e explique por quê."
+                      data-en="Split [script] into short scenes. For each one, give me the exact line, one action, the image or clip I should attach and what must stay the same from the previous shot. Mark the scene I should test first and explain why.">
+                      <div class="prompt-head">
+                        <div class="prompt-meta"><span class="prompt-tag">Chat</span> Prompt 17 · Planejar um vídeo mais longo</div>
+                        <div class="prompt-actions">
+                          <div class="mini-lang"><button type="button" class="active" data-set-lang="pt">PT</button><button type="button" data-set-lang="en">EN</button></div>
+                          <button type="button" class="btn-copy" data-copy-prompt="p17"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar</span></button>
+                        </div>
+                      </div>
+                      <pre></pre>
+                    </figure>
+                  </div>
+                </article>
+
+              </div>
+            </section>
+
+            <!-- ================= CAPÍTULO 08 ================= -->
+            <section class="chapter-card" id="cap-8" data-chapter>
+              <button class="chapter-header" type="button" aria-expanded="true" aria-controls="body-cap-8">
+                <div class="chapter-header-left">
+                  <span class="chapter-num">08</span>
+                  <div class="chapter-title-wrap">
+                    <h3>Corrija problemas comuns</h3>
+                    <p>Identifique a primeira coisa que saiu estranha e corrija sem perder o restante.</p>
+                  </div>
+                </div>
+                <div class="chapter-header-right">
+                  <span class="chapter-badge" data-chapter-count>0/1</span>
+                  <svg class="icon chapter-chevron"><use href="#i-chevron"/></svg>
+                </div>
+              </button>
+              <div class="chapter-body" id="body-cap-8">
+
+                <!-- Passo 27 -->
+                <article class="step-card" id="passo-27">
+                  <div class="step-head">
+                    <label class="step-check">
+                      <input type="checkbox" data-step="27">
+                      <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </label>
+                    <div class="step-title-group">
+                      <span class="step-kicker">Passo 27</span>
+                      <h4>Guia rápido de diagnóstico e correção</h4>
+                    </div>
+                  </div>
+                  <div class="step-body">
+                    <div class="trouble-grid">
+                      <div class="trouble-item">
+                        <strong>O rosto mudou</strong>
+                        <p>Use novamente o retrato original (“Criadora”) e mude apenas a pose ou o fundo no editor de imagens.</p>
+                      </div>
+                      <div class="trouble-item">
+                        <strong>Pele lisa demais (artificial)</strong>
+                        <p>Desative o aprimoramento de prompt (<em>Enhance Prompt</em>), descreva a luz real e remova palavras como “perfeita” (<em>flawless</em>) e “cinematográfica” (<em>cinematic</em>).</p>
+                      </div>
+                      <div class="trouble-item">
+                        <strong>Apareceu um celular extra na cena</strong>
+                        <p>Descreva apenas a lente e o ângulo da câmera. Retire qualquer menção ao nome do aparelho.</p>
+                      </div>
+                      <div class="trouble-item">
+                        <strong>Mesma pose em todo corte</strong>
+                        <p>Crie uma segunda imagem inicial com uma leve mudança no olhar ou na posição das mãos.</p>
+                      </div>
+                      <div class="trouble-item">
+                        <strong>Voz diferente entre os clipes</strong>
+                        <p>Deixe mudo o clipe de movimento e use o primeiro clipe falado aprovado como referência de voz.</p>
+                      </div>
+                      <div class="trouble-item">
+                        <strong>Palavras soam apressadas</strong>
+                        <p>Divida a frase em dois clipes e dê duração suficiente para cada um terminar com folga.</p>
+                      </div>
+                      <div class="trouble-item">
+                        <strong>Produto ficou deformado</strong>
+                        <p>Anexe uma foto separada e nítida do produto. Para um aplicativo, use uma gravação real de tela.</p>
+                      </div>
+                    </div>
+
+                    <figure class="prompt-card" data-prompt-id="p18"
+                      data-pt="Eu queria [resultado]. Em vez disso, aconteceu [o que deu errado]. Aqui está meu prompt e o que eu anexei: [detalhes]. Identifique a primeira coisa que devo mudar. Reescreva apenas essa instrução e me diga o que conferir no próximo teste."
+                      data-en="I wanted [result]. Instead, [what happened]. Here’s my prompt and what I attached: [details]. Identify the first thing to change. Rewrite only that instruction and tell me what to check in the next draft.">
+                      <div class="prompt-head">
+                        <div class="prompt-meta"><span class="prompt-tag">Chat</span> Prompt 18 · Corrigir uma cena</div>
+                        <div class="prompt-actions">
+                          <div class="mini-lang"><button type="button" class="active" data-set-lang="pt">PT</button><button type="button" data-set-lang="en">EN</button></div>
+                          <button type="button" class="btn-copy" data-copy-prompt="p18"><svg class="icon"><use href="#i-copy"/></svg><span>Copiar</span></button>
+                        </div>
+                      </div>
+                      <pre></pre>
+                    </figure>
+                  </div>
+                </article>
+
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/sam-avatar.webp" alt="" width="28" height="28">
+        <span>Guia UGC com IA — Baseado no AI UGC Kit de Sam (@sammgrowth), adaptado em português.</span>
+      </div>
+      <a class="btn btn-sm btn-ghost" href="#topo">Voltar ao topo</a>
+    </div>
+  </footer>
+
+  <!-- Video Lightbox -->
+  <dialog class="lightbox" id="video-dialog" aria-label="Reprodutor de vídeo de exemplo">
+    <div class="dialog-bar">
+      <span class="dialog-title" id="video-dialog-title">Exemplo</span>
+      <button type="button" class="dialog-close" id="video-dialog-close" aria-label="Fechar vídeo">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="dialog-media">
+      <video id="video-dialog-player" controls playsinline></video>
+    </div>
+    <div class="dialog-nav">
+      <button type="button" class="btn btn-sm btn-ghost" id="video-prev">
+        <svg class="icon"><use href="#i-arrow-left"/></svg> Anterior
+      </button>
+      <span id="video-counter" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted)">1 / 6</span>
+      <button type="button" class="btn btn-sm btn-ghost" id="video-next">
+        Próximo <svg class="icon"><use href="#i-arrow-right"/></svg>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Image Lightbox -->
+  <dialog class="lightbox image-dialog" id="image-dialog" aria-label="Visualizador de imagem">
+    <div class="dialog-bar">
+      <span class="dialog-title" id="image-dialog-title">Referência visual</span>
+      <button type="button" class="dialog-close" id="image-dialog-close" aria-label="Fechar imagem">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="dialog-media">
+      <img id="image-dialog-img" alt="">
+    </div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
