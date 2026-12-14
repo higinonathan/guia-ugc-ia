@@ -73,6 +73,30 @@
   }
 
   // =========================================================================
+  // 0. Theme Toggle (Light / Dark)
+  // =========================================================================
+  const btnTheme = $('#btn-theme');
+  const themeIcon = $('#theme-icon use');
+  const themeLabel = $('#theme-label');
+  const themeColorMeta = $('meta[name="theme-color"]');
+
+  function applyTheme(theme, persist = false) {
+    const mode = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = mode;
+    if (themeColorMeta) themeColorMeta.content = mode === 'dark' ? '#141311' : '#f5f3ef';
+    if (themeIcon) themeIcon.setAttribute('href', mode === 'dark' ? '#i-sun' : '#i-moon');
+    if (themeLabel) themeLabel.textContent = mode === 'dark' ? 'Claro' : 'Escuro';
+    if (persist) saveState({ theme: mode });
+  }
+
+  applyTheme(document.documentElement.dataset.theme || loadState().theme || 'light', false);
+  btnTheme.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(next, true);
+    showToast(next === 'dark' ? 'Modo escuro ativado.' : 'Modo claro ativado.');
+  });
+
+  // =========================================================================
   // 1. Showcase Video Grid & Video Lightbox
   // =========================================================================
   const showcaseGrid = $('#showcase-grid');
@@ -90,16 +114,16 @@
     btn.className = 'reel-card';
     btn.setAttribute('aria-label', `Assistir exemplo: ${clip.title} (${clip.duration})`);
     btn.innerHTML = `
-      <video muted loop playsinline preload="none" poster="${poster}"></video>
-      <div class="reel-overlay">
+      <div class="reel-media">
+        <video muted loop playsinline preload="none" poster="${poster}"></video>
         <div class="reel-top">
           <span class="reel-duration">${clip.duration}</span>
           <span class="reel-play-pill"><svg class="icon"><use href="#i-play"/></svg></span>
         </div>
-        <div>
-          <span class="reel-title">${clip.title}</span>
-          <span class="reel-sub">${clip.sub}</span>
-        </div>
+      </div>
+      <div class="reel-footer">
+        <span class="reel-title">${clip.title}</span>
+        <span class="reel-sub">${clip.sub}</span>
       </div>
     `;
     const vid = btn.querySelector('video');

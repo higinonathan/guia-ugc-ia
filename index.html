@@ -1,20 +1,27 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#08090d">
+  <meta name="theme-color" content="#f5f3ef">
   <meta name="description" content="Guia completo em português para criar influenciadores e vídeos UGC realistas com IA: 8 capítulos, 27 passos, 18 prompts prontos para copiar e vitrine de vídeos.">
-  <title>Guia UGC com IA — Crie sua Influenciadora e Vídeos Realistas</title>
+  <title>Guia UGC com IA · Studio Lookbook Editorial</title>
   <link rel="icon" href="assets/sam-avatar.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const s = JSON.parse(localStorage.getItem('guia-ugc-ia-v1') || '{}');
+      if (s.theme === 'dark' || s.theme === 'light') {
+        document.documentElement.dataset.theme = s.theme;
+      }
+    } catch {}
+  </script>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true"></div>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <!-- SVG Icons -->
@@ -28,16 +35,17 @@
     <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></symbol>
     <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></symbol>
-    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
     <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
   </svg>
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#topo">
-        <img class="brand-avatar" src="assets/sam-avatar.webp" alt="Avatar da criadora de referência" width="32" height="32">
+        <img class="brand-avatar" src="assets/sam-avatar.webp" alt="Avatar da criadora de referência" width="30" height="30">
         <span>Guia UGC com IA</span>
-        <span class="brand-badge">Playbook</span>
+        <span class="brand-tag">Playbook</span>
       </a>
       <nav class="site-nav" aria-label="Navegação principal">
         <a href="#vitrine">Vitrine de Vídeos</a>
@@ -47,75 +55,82 @@
         <a href="#cap-8">Soluções</a>
       </nav>
       <div class="header-actions">
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-theme" aria-label="Alternar modo claro e escuro">
+          <svg class="icon" id="theme-icon"><use href="#i-moon"/></svg>
+          <span id="theme-label">Escuro</span>
+        </button>
         <a class="btn btn-sm btn-ghost" href="assets/Sam-AI-UGC-Kit.pdf" target="_blank" rel="noopener">
           <svg class="icon"><use href="#i-download"/></svg>
           PDF Original
         </a>
-        <a class="btn btn-sm btn-primary" href="#guia">Começar Guia</a>
+        <a class="btn btn-sm btn-primary" href="#guia">Abrir Guia</a>
       </div>
     </div>
   </header>
 
   <main id="topo">
-    <!-- Hero -->
+    <!-- Capa Editorial -->
     <section class="hero">
       <div class="container">
-        <div class="hero-eyebrow">
-          <span class="dot"></span>
-          Referência completa para criar sua influenciadora de IA
-        </div>
-        <h1>Crie sua criadora de <em>UGC com IA</em> do zero ao vídeo pronto</h1>
-        <p class="hero-lead">
-          O método passo a passo completo — traduzido e adaptado para português — para criar um rosto consistente, gerar clipes falados realistas no Google Flow, editar no CapCut e reutilizar sua influenciadora em dezenas de vídeos.
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#guia">
-            Explorar os 8 capítulos
-            <svg class="icon"><use href="#i-arrow-right"/></svg>
-          </a>
-          <button class="btn" type="button" id="btn-watch-hero">
-            <svg class="icon"><use href="#i-play"/></svg>
-            Assistir exemplos
-          </button>
-          <button class="btn btn-ghost" type="button" id="btn-copy-all-hero">
-            <svg class="icon"><use href="#i-copy"/></svg>
-            Copiar 18 prompts
-          </button>
-        </div>
+        <div class="hero-sheet">
+          <div class="editorial-top-rule">
+            <h1>Guia UGC com IA · Playbook</h1>
+            <span class="editorial-subtag">Studio Lookbook Editorial</span>
+          </div>
+          <div class="hero-grid">
+            <div>
+              <p class="hero-lead">
+                Referência prática em português para criar sua influenciadora de IA do zero ao vídeo finalizado. Reúne a vitrine com os 6 vídeos reais, a folha de personagem com 6 ângulos, os 27 passos com checklist salvo no navegador e todos os 18 prompts prontos para copiar em português ou no inglês original.
+              </p>
+              <div class="hero-cta">
+                <a class="btn btn-primary" href="#guia">
+                  Explorar os 8 capítulos
+                  <svg class="icon"><use href="#i-arrow-right"/></svg>
+                </a>
+                <button class="btn" type="button" id="btn-watch-hero">
+                  <svg class="icon"><use href="#i-play"/></svg>
+                  Assistir exemplos
+                </button>
+                <button class="btn btn-ghost" type="button" id="btn-copy-all-hero">
+                  <svg class="icon"><use href="#i-copy"/></svg>
+                  Copiar 18 prompts
+                </button>
+              </div>
+            </div>
 
-        <div class="hero-stats" role="list">
-          <div class="hero-stat" role="listitem"><strong>8</strong><span>Capítulos</span></div>
-          <div class="hero-stat" role="listitem"><strong>27</strong><span>Passos</span></div>
-          <div class="hero-stat" role="listitem"><strong>18</strong><span>Prompts</span></div>
-          <div class="hero-stat" role="listitem"><strong>6</strong><span>Vídeos Reais</span></div>
+            <div class="hero-stats" role="list">
+              <div class="hero-stat" role="listitem"><strong>8</strong><span>Capítulos</span></div>
+              <div class="hero-stat" role="listitem"><strong>27</strong><span>Passos</span></div>
+              <div class="hero-stat" role="listitem"><strong>18</strong><span>Prompts</span></div>
+              <div class="hero-stat" role="listitem"><strong>6</strong><span>Vídeos reais</span></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Showcase -->
+    <!-- Vitrine -->
     <section class="showcase-section" id="vitrine" aria-labelledby="vitrine-title">
       <div class="container">
         <div class="section-head">
-          <div>
-            <h2 id="vitrine-title">Vitrine de Referência</h2>
-            <p>Passe o mouse para pré-visualizar ou clique em qualquer vídeo para assistir com som em tela cheia.</p>
-          </div>
+          <h2 id="vitrine-title">1. Vitrine de Vídeos de Referência</h2>
+          <span class="section-note">6 clipes reais em 9:16</span>
         </div>
+        <p class="section-desc">Passe o mouse para pré-visualizar qualquer exemplo ou clique para abrir em tela cheia com áudio original e navegação por teclado.</p>
         <div class="showcase-grid" id="showcase-grid">
           <!-- Renderizado via app.js -->
         </div>
       </div>
     </section>
 
-    <!-- Full Guide -->
+    <!-- Guia Completo -->
     <section class="guide-section" id="guia" aria-labelledby="guia-title">
       <div class="container">
         <div class="section-head">
-          <div>
-            <h2 id="guia-title">Faça seu primeiro vídeo UGC com IA</h2>
-            <p>UGC com IA parece um vídeo gravado por alguém para as redes sociais — mas você cria a pessoa e a voz com IA. Siga a ordem para transformar um único retrato em dois clipes falados, montar os cortes e legendar.</p>
-          </div>
+          <h2 id="guia-title">2. Faça seu primeiro vídeo UGC com IA</h2>
+          <span class="section-note">Google Flow + CapCut</span>
         </div>
+        <p class="section-desc">UGC com IA parece um vídeo gravado por alguém para as redes sociais, mas você cria a pessoa e a voz com IA. Siga a ordem abaixo para transformar um único retrato em dois clipes falados, montar os cortes e legendar.</p>
 
         <!-- Toolbar -->
         <div class="guide-toolbar">
@@ -129,7 +144,7 @@
             </div>
             <div class="progress-text">
               <strong><span id="done-count">0</span> de 27 passos concluídos</strong>
-              <span>Seu checklist e roteiro ficam salvos automaticamente neste navegador.</span>
+              <span>Seu checklist e o roteiro personalizado ficam salvos neste navegador.</span>
             </div>
           </div>
 
@@ -148,7 +163,7 @@
               <svg class="icon"><use href="#i-print"/></svg>
               Imprimir
             </button>
-            <button type="button" class="btn btn-sm btn-ghost" id="btn-reset" title="Zerar progresso salvo">
+            <button type="button" class="btn btn-sm btn-ghost btn-icon" id="btn-reset" title="Zerar progresso salvo" aria-label="Zerar progresso salvo">
               <svg class="icon"><use href="#i-rotate"/></svg>
             </button>
           </div>
@@ -156,31 +171,37 @@
 
         <div class="done-banner" id="done-banner" hidden>
           <div>
-            <strong>Parabéns! Todos os 27 passos foram concluídos.</strong>
+            <strong>Todos os 27 passos foram concluídos.</strong>
             <span>Você já tem o fluxo completo para produzir e escalar vídeos da sua influenciadora de IA.</span>
           </div>
           <a class="btn btn-sm btn-primary" href="#cap-7">Reutilizar criadora</a>
         </div>
 
         <div class="guide-layout">
-          <!-- Sidebar -->
-          <aside class="guide-sidebar" aria-label="Índice dos capítulos">
-            <div class="sidebar-label">Capítulos do Playbook</div>
-            <ul class="chapter-nav" id="chapter-nav">
-              <li><a href="#cap-1" data-nav="cap-1"><span class="nav-num">01</span><span class="nav-title">Configure seu primeiro vídeo</span><span class="nav-count" data-nav-count="cap-1">0/3</span></a></li>
-              <li><a href="#cap-2" data-nav="cap-2"><span class="nav-num">02</span><span class="nav-title">Escreva o roteiro</span><span class="nav-count" data-nav-count="cap-2">0/3</span></a></li>
-              <li><a href="#cap-3" data-nav="cap-3"><span class="nav-num">03</span><span class="nav-title">Crie um personagem consistente</span><span class="nav-count" data-nav-count="cap-3">0/4</span></a></li>
-              <li><a href="#cap-4" data-nav="cap-4"><span class="nav-num">04</span><span class="nav-title">Prepare o cenário</span><span class="nav-count" data-nav-count="cap-4">0/3</span></a></li>
-              <li><a href="#cap-5" data-nav="cap-5"><span class="nav-num">05</span><span class="nav-title">Faça a criadora falar</span><span class="nav-count" data-nav-count="cap-5">0/5</span></a></li>
-              <li><a href="#cap-6" data-nav="cap-6"><span class="nav-num">06</span><span class="nav-title">Edite o vídeo no CapCut</span><span class="nav-count" data-nav-count="cap-6">0/4</span></a></li>
-              <li><a href="#cap-7" data-nav="cap-7"><span class="nav-num">07</span><span class="nav-title">Poste e reutilize sua criadora</span><span class="nav-count" data-nav-count="cap-7">0/4</span></a></li>
-              <li><a href="#cap-8" data-nav="cap-8"><span class="nav-num">08</span><span class="nav-title">Corrija problemas comuns</span><span class="nav-count" data-nav-count="cap-8">0/1</span></a></li>
-            </ul>
-            <div class="sidebar-footer">
-              <a class="btn btn-sm btn-ghost" href="assets/Sam-AI-UGC-Kit.pdf" target="_blank" rel="noopener">
-                <svg class="icon"><use href="#i-download"/></svg>
-                Baixar PDF Original (EN)
-              </a>
+          <!-- Sidebar macOS Window -->
+          <aside class="guide-sidebar mac-window" aria-label="Índice dos capítulos">
+            <div class="mac-bar">
+              <span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mac-title">indice-do-guia.md</span>
+              <span class="mac-meta">8 cap.</span>
+            </div>
+            <div class="sidebar-body">
+              <ul class="chapter-nav" id="chapter-nav">
+                <li><a href="#cap-1" data-nav="cap-1"><span class="nav-num">01</span><span class="nav-title">Configure seu primeiro vídeo</span><span class="nav-count" data-nav-count="cap-1">0/3</span></a></li>
+                <li><a href="#cap-2" data-nav="cap-2"><span class="nav-num">02</span><span class="nav-title">Escreva o roteiro</span><span class="nav-count" data-nav-count="cap-2">0/3</span></a></li>
+                <li><a href="#cap-3" data-nav="cap-3"><span class="nav-num">03</span><span class="nav-title">Crie um personagem consistente</span><span class="nav-count" data-nav-count="cap-3">0/4</span></a></li>
+                <li><a href="#cap-4" data-nav="cap-4"><span class="nav-num">04</span><span class="nav-title">Prepare o cenário</span><span class="nav-count" data-nav-count="cap-4">0/3</span></a></li>
+                <li><a href="#cap-5" data-nav="cap-5"><span class="nav-num">05</span><span class="nav-title">Faça a criadora falar</span><span class="nav-count" data-nav-count="cap-5">0/5</span></a></li>
+                <li><a href="#cap-6" data-nav="cap-6"><span class="nav-num">06</span><span class="nav-title">Edite o vídeo no CapCut</span><span class="nav-count" data-nav-count="cap-6">0/4</span></a></li>
+                <li><a href="#cap-7" data-nav="cap-7"><span class="nav-num">07</span><span class="nav-title">Poste e reutilize sua criadora</span><span class="nav-count" data-nav-count="cap-7">0/4</span></a></li>
+                <li><a href="#cap-8" data-nav="cap-8"><span class="nav-num">08</span><span class="nav-title">Corrija problemas comuns</span><span class="nav-count" data-nav-count="cap-8">0/1</span></a></li>
+              </ul>
+              <div class="sidebar-footer">
+                <a class="btn btn-sm btn-ghost" href="assets/Sam-AI-UGC-Kit.pdf" target="_blank" rel="noopener">
+                  <svg class="icon"><use href="#i-download"/></svg>
+                  Baixar PDF Original (EN)
+                </a>
+              </div>
             </div>
           </aside>
 
@@ -189,6 +210,11 @@
 
             <!-- ================= CAPÍTULO 01 ================= -->
             <section class="chapter-card" id="cap-1" data-chapter>
+              <div class="mac-bar">
+                <span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mac-title">capitulo-01-configuracao.md</span>
+                <span class="mac-meta">3 passos</span>
+              </div>
               <button class="chapter-header" type="button" aria-expanded="true" aria-controls="body-cap-1">
                 <div class="chapter-header-left">
                   <span class="chapter-num">01</span>
@@ -204,7 +230,6 @@
               </button>
               <div class="chapter-body" id="body-cap-1">
 
-                <!-- Passo 1 -->
                 <article class="step-card" id="passo-1">
                   <div class="step-head">
                     <label class="step-check">
@@ -212,23 +237,22 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 01</span>
-                      <h4>Inicie um projeto no Google Flow</h4>
+                      <h4><span class="step-num-inline">01</span>Inicie um projeto no Google Flow</h4>
                     </div>
                   </div>
                   <div class="step-body">
                     <p>Abra o <strong>Google Flow</strong>, crie um novo projeto e escolha <strong>Imagem (Image)</strong>. Procure pelo modelo <strong>Nano Banana</strong>. Você vai usá-lo para criar um único retrato e, depois, transformar esse retrato em dois clipes falados na aba <strong>Vídeo (Video)</strong>.</p>
                     <p>Esta é a estrutura de edição que vamos construir: primeiro o rosto dela fazendo a pergunta, depois uma imagem mostrando os diferentes ângulos e, por fim, o retorno para o rosto dela.</p>
                     <div class="storyboard-grid">
-                      <div class="storyboard-item" data-lightbox-img="assets/showcase/ugc-3.webp" data-lightbox-caption="1 · Pergunta — Rosto da criadora fazendo o gancho inicial">
+                      <div class="storyboard-item" data-lightbox-img="assets/showcase/ugc-3.webp" data-lightbox-caption="1 · Perguntar: rosto da criadora fazendo o gancho inicial">
                         <img src="assets/showcase/ugc-3.webp" alt="Criadora fazendo a pergunta inicial" loading="lazy">
                         <div class="storyboard-caption">1 · Perguntar <span>Clipe 1</span></div>
                       </div>
-                      <div class="storyboard-item" data-lightbox-img="assets/sam-character-sheet.webp" data-lightbox-caption="2 · Mostrar — Folha de personagem com os seis ângulos">
+                      <div class="storyboard-item" data-lightbox-img="assets/sam-character-sheet.webp" data-lightbox-caption="2 · Mostrar: folha de personagem com os seis ângulos">
                         <img src="assets/sam-character-sheet.webp" alt="Todos os seis ângulos da personagem" loading="lazy">
                         <div class="storyboard-caption">2 · Mostrar <span>6 ângulos</span></div>
                       </div>
-                      <div class="storyboard-item" data-lightbox-img="assets/showcase/ugc-1.webp" data-lightbox-caption="3 · Retorno — Volta para o rosto concluindo a resposta">
+                      <div class="storyboard-item" data-lightbox-img="assets/showcase/ugc-1.webp" data-lightbox-caption="3 · Retornar: volta para o rosto concluindo a resposta">
                         <img src="assets/showcase/ugc-1.webp" alt="Retorno para o rosto da criadora" loading="lazy">
                         <div class="storyboard-caption">3 · Retornar <span>Clipe 2</span></div>
                       </div>
@@ -236,7 +260,6 @@
                   </div>
                 </article>
 
-                <!-- Passo 2 -->
                 <article class="step-card" id="passo-2">
                   <div class="step-head">
                     <label class="step-check">
@@ -244,8 +267,7 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 02</span>
-                      <h4>Deixe seus arquivos organizados para o CapCut</h4>
+                      <h4><span class="step-num-inline">02</span>Deixe seus arquivos organizados para o CapCut</h4>
                     </div>
                   </div>
                   <div class="step-body">
@@ -258,7 +280,6 @@
                   </div>
                 </article>
 
-                <!-- Passo 3 -->
                 <article class="step-card" id="passo-3">
                   <div class="step-head">
                     <label class="step-check">
@@ -266,14 +287,13 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 03</span>
-                      <h4>Verifique o custo em créditos antes de gerar</h4>
+                      <h4><span class="step-num-inline">03</span>Verifique o custo em créditos antes de gerar</h4>
                     </div>
                   </div>
                   <div class="step-body">
                     <p>O Google Flow mostra o custo de cada geração em créditos. Confira o valor para um clipe curto e reserve créditos suficientes para as duas falas. Se houver uma opção de rascunho (<em>draft</em>), use-a primeiro para testar a fala inicial.</p>
                     <div class="tip-box">
-                      <strong>Dica para o primeiro teste:</strong> use o exemplo pronto do guia para dominar o fluxo. Os prompts marcados como <strong>Chat</strong> servem para usar no seu assistente de escrita quando quiser criar sobre o seu próprio tema — basta trocar o que estiver entre <code>[colchetes]</code> pelos seus detalhes.
+                      <strong>Dica para o primeiro teste:</strong> use o exemplo pronto do guia para dominar o fluxo. Os prompts marcados como <strong>Chat</strong> servem para usar no seu assistente de escrita quando quiser criar sobre o seu próprio tema. Basta trocar o que estiver entre <code>[colchetes]</code> pelos seus detalhes.
                     </div>
                   </div>
                 </article>
@@ -283,6 +303,11 @@
 
             <!-- ================= CAPÍTULO 02 ================= -->
             <section class="chapter-card" id="cap-2" data-chapter>
+              <div class="mac-bar">
+                <span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mac-title">capitulo-02-roteiro.md</span>
+                <span class="mac-meta">3 passos · 2 prompts</span>
+              </div>
               <button class="chapter-header" type="button" aria-expanded="true" aria-controls="body-cap-2">
                 <div class="chapter-header-left">
                   <span class="chapter-num">02</span>
@@ -298,7 +323,6 @@
               </button>
               <div class="chapter-body" id="body-cap-2">
 
-                <!-- Passo 4 -->
                 <article class="step-card" id="passo-4">
                   <div class="step-head">
                     <label class="step-check">
@@ -306,8 +330,7 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 04</span>
-                      <h4>Escolha uma única pergunta</h4>
+                      <h4><span class="step-num-inline">04</span>Escolha uma única pergunta</h4>
                     </div>
                   </div>
                   <div class="step-body">
@@ -327,7 +350,6 @@
                   </div>
                 </article>
 
-                <!-- Passo 5 -->
                 <article class="step-card" id="passo-5">
                   <div class="step-head">
                     <label class="step-check">
@@ -335,34 +357,39 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 05</span>
-                      <h4>Divida o roteiro em dois clipes</h4>
+                      <h4><span class="step-num-inline">05</span>Divida o roteiro em dois clipes</h4>
                     </div>
                   </div>
                   <div class="step-body">
                     <p>Leia cada frase em voz alta e cronometre o tempo. Dê a cada clipe folga suficiente para a frase inteira mais uma breve respiração no final.</p>
 
                     <div class="script-editor">
-                      <div class="script-editor-head">
-                        <strong>Editor Interativo de Roteiro (atualiza os prompts 10, 11 e 15)</strong>
-                        <button type="button" class="btn btn-sm btn-ghost" id="btn-restore-script" hidden>Restaurar exemplo</button>
+                      <div class="mac-bar">
+                        <span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="mac-title">roteiro-da-influenciadora.txt</span>
+                        <span class="mac-meta">Atualiza prompts 10, 11 e 15</span>
                       </div>
-                      <p class="script-editor-note">Edite qualquer uma das falas abaixo com o roteiro da sua influenciadora. Os prompts de vídeo e de legenda serão atualizados automaticamente e salvos neste dispositivo.</p>
-                      <div class="script-fields">
-                        <div class="script-field">
-                          <label for="script-q">Clipe 1 · Pergunta</label>
-                          <textarea id="script-q" maxlength="220"></textarea>
+                      <div class="script-editor-inner">
+                        <div class="script-editor-head">
+                          <strong>Editor interativo de roteiro</strong>
+                          <button type="button" class="btn btn-sm btn-ghost" id="btn-restore-script" hidden>Restaurar exemplo</button>
                         </div>
-                        <div class="script-field">
-                          <label for="script-a">Clipe 2 · Resposta</label>
-                          <textarea id="script-a" maxlength="220"></textarea>
+                        <p class="script-editor-note">Edite qualquer uma das falas abaixo com o roteiro da sua influenciadora. Os prompts de vídeo e de legenda serão atualizados na hora e salvos neste dispositivo.</p>
+                        <div class="script-fields">
+                          <div class="script-field">
+                            <label for="script-q">Clipe 1 · Pergunta</label>
+                            <textarea id="script-q" maxlength="220"></textarea>
+                          </div>
+                          <div class="script-field">
+                            <label for="script-a">Clipe 2 · Resposta</label>
+                            <textarea id="script-a" maxlength="220"></textarea>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
                 </article>
 
-                <!-- Passo 6 -->
                 <article class="step-card" id="passo-6">
                   <div class="step-head">
                     <label class="step-check">
@@ -370,8 +397,7 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 06</span>
-                      <h4>Deixe com a sua cara (tom natural)</h4>
+                      <h4><span class="step-num-inline">06</span>Deixe com a sua cara (tom natural)</h4>
                     </div>
                   </div>
                   <div class="step-body">
@@ -396,6 +422,11 @@
 
             <!-- ================= CAPÍTULO 03 ================= -->
             <section class="chapter-card" id="cap-3" data-chapter>
+              <div class="mac-bar">
+                <span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mac-title">capitulo-03-personagem.md</span>
+                <span class="mac-meta">4 passos · 4 prompts</span>
+              </div>
               <button class="chapter-header" type="button" aria-expanded="true" aria-controls="body-cap-3">
                 <div class="chapter-header-left">
                   <span class="chapter-num">03</span>
@@ -411,7 +442,6 @@
               </button>
               <div class="chapter-body" id="body-cap-3">
 
-                <!-- Passo 7 -->
                 <article class="step-card" id="passo-7">
                   <div class="step-head">
                     <label class="step-check">
@@ -419,8 +449,7 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 07</span>
-                      <h4>Gere o seu primeiro retrato</h4>
+                      <h4><span class="step-num-inline">07</span>Gere o seu primeiro retrato</h4>
                     </div>
                   </div>
                   <div class="step-body">
@@ -440,7 +469,6 @@
                   </div>
                 </article>
 
-                <!-- Passo 8 -->
                 <article class="step-card" id="passo-8">
                   <div class="step-head">
                     <label class="step-check">
@@ -448,25 +476,24 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 08</span>
-                      <h4>Escolha o rosto definitivo para manter</h4>
+                      <h4><span class="step-num-inline">08</span>Escolha o rosto definitivo para manter</h4>
                     </div>
                   </div>
                   <div class="step-body">
                     <p>Salve o retrato em tamanho original como <strong>“Criadora”</strong> (<em>Creator</em>). Sempre compare a linha do cabelo, os olhos e o maxilar com essa imagem quando mudar de ângulo. Se algum traço insistir em mudar, use o prompt abaixo com a foto anexada para descrevê-lo com precisão.</p>
                     <div class="tip-box">
-                      <strong>Alternativa no Higgsfield:</strong> se você já usa o Higgsfield, também pode testar o modelo <strong>Soul 2.0</strong> em <strong>9:16</strong> e <strong>2K</strong> com o <strong>Enhance Prompt desligado</strong> — isso impede que o aplicativo reescreva sua descrição.
+                      <strong>Alternativa no Higgsfield:</strong> se você já usa o Higgsfield, também pode testar o modelo <strong>Soul 2.0</strong> em <strong>9:16</strong> e <strong>2K</strong> com o <strong>Enhance Prompt desligado</strong>. Isso impede que o aplicativo reescreva sua descrição.
                     </div>
                     <div class="storyboard-grid">
-                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-1.webp" data-lightbox-caption="Ângulo Frontal — Referência principal">
+                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-1.webp" data-lightbox-caption="Ângulo Frontal: referência principal">
                         <img src="assets/showcase/ugc-1.webp" alt="Ângulo frontal da criadora" loading="lazy">
                         <div class="storyboard-caption">Frente <span>Referência</span></div>
                       </div>
-                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-5.webp" data-lightbox-caption="Ângulo Perfil — Conferência de nariz e maxilar">
+                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-5.webp" data-lightbox-caption="Ângulo Perfil: conferência de nariz e maxilar">
                         <img src="assets/showcase/ugc-5.webp" alt="Ângulo de perfil" loading="lazy">
                         <div class="storyboard-caption">Perfil <span>Contorno</span></div>
                       </div>
-                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-3.webp" data-lightbox-caption="Leve giro — Ideal para o segundo clipe">
+                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-3.webp" data-lightbox-caption="Leve giro: ideal para o segundo clipe">
                         <img src="assets/showcase/ugc-3.webp" alt="Ângulo em leve giro" loading="lazy">
                         <div class="storyboard-caption">Leve giro <span>Pose 2</span></div>
                       </div>
@@ -486,7 +513,6 @@
                   </div>
                 </article>
 
-                <!-- Passo 9 -->
                 <article class="step-card" id="passo-9">
                   <div class="step-head">
                     <label class="step-check">
@@ -494,14 +520,13 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 09</span>
-                      <h4>Crie a folha de personagem (Character Sheet)</h4>
+                      <h4><span class="step-num-inline">09</span>Crie a folha de personagem (Character Sheet)</h4>
                     </div>
                   </div>
                   <div class="step-body">
-                    <p>Anexe a foto <strong>“Criadora”</strong> no editor de imagens. Escolha a proporção horizontal <strong>4:3</strong> e cole o prompt abaixo. Salve o resultado como <strong>“Folha”</strong> (<em>Sheet</em>) — você vai exibir essa imagem durante a resposta do vídeo.</p>
+                    <p>Anexe a foto <strong>“Criadora”</strong> no editor de imagens. Escolha a proporção horizontal <strong>4:3</strong> e cole o prompt abaixo. Salve o resultado como <strong>“Folha”</strong> (<em>Sheet</em>), pois você vai exibir essa imagem durante a resposta do vídeo.</p>
                     <p>Verifique a fileira superior para garantir que a roupa não mudou. Use a fileira inferior para comparar o rosto e o cabelo nos três ângulos.</p>
-                    <figure class="sheet-figure" data-lightbox-img="assets/sam-character-sheet.webp" data-lightbox-caption="Folha de Personagem — A mesma criadora em seis ângulos com blusa preta e jeans escuro">
+                    <figure class="sheet-figure" data-lightbox-img="assets/sam-character-sheet.webp" data-lightbox-caption="Folha de Personagem: a mesma criadora em seis ângulos com blusa preta e jeans escuro">
                       <img src="assets/sam-character-sheet.webp" alt="A mesma criadora mostrada em seis ângulos usando blusa preta e jeans escuro" width="2000" height="1497" loading="lazy">
                       <figcaption>
                         <span>Referência original: 6 ângulos consistentes (fileira superior: corpo inteiro; fileira inferior: rosto)</span>
@@ -523,7 +548,6 @@
                   </div>
                 </article>
 
-                <!-- Passo 10 -->
                 <article class="step-card" id="passo-10">
                   <div class="step-head">
                     <label class="step-check">
@@ -531,8 +555,7 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 10</span>
-                      <h4>Salve um ângulo separado por cena</h4>
+                      <h4><span class="step-num-inline">10</span>Salve um ângulo separado por cena</h4>
                     </div>
                   </div>
                   <div class="step-body">
@@ -557,6 +580,11 @@
 
             <!-- ================= CAPÍTULO 04 ================= -->
             <section class="chapter-card" id="cap-4" data-chapter>
+              <div class="mac-bar">
+                <span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mac-title">capitulo-04-cenario.md</span>
+                <span class="mac-meta">3 passos · 3 prompts</span>
+              </div>
               <button class="chapter-header" type="button" aria-expanded="true" aria-controls="body-cap-4">
                 <div class="chapter-header-left">
                   <span class="chapter-num">04</span>
@@ -572,7 +600,6 @@
               </button>
               <div class="chapter-body" id="body-cap-4">
 
-                <!-- Passo 11 -->
                 <article class="step-card" id="passo-11">
                   <div class="step-head">
                     <label class="step-check">
@@ -580,22 +607,21 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 11</span>
-                      <h4>Escolha um ambiente que combine com a fala</h4>
+                      <h4><span class="step-num-inline">11</span>Escolha um ambiente que combine com a fala</h4>
                     </div>
                   </div>
                   <div class="step-body">
-                    <p>Aqui usamos uma mesa perto de uma janela para as duas falas — isso mantém o rosto bem iluminado e fácil de ver. Para uma demonstração de produto, enquadre um pouco mais aberto para que a criadora consiga levantar o item até a câmera.</p>
+                    <p>Aqui usamos uma mesa perto de uma janela para as duas falas, mantendo o rosto bem iluminado e fácil de ver. Para uma demonstração de produto, enquadre um pouco mais aberto para que a criadora consiga levantar o item até a câmera.</p>
                     <div class="storyboard-grid">
-                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-6.webp" data-lightbox-caption="Selfie sentada em casa — Enquadramento próximo e natural">
+                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-6.webp" data-lightbox-caption="Selfie sentada em casa: enquadramento próximo e natural">
                         <img src="assets/showcase/ugc-6.webp" alt="Selfie sentada" loading="lazy">
                         <div class="storyboard-caption">Selfie sentada <span>Em casa</span></div>
                       </div>
-                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-2.webp" data-lightbox-caption="Produto em cena — Enquadramento mais aberto para segurar itens">
+                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-2.webp" data-lightbox-caption="Produto em cena: enquadramento mais aberto para segurar itens">
                         <img src="assets/showcase/ugc-2.webp" alt="Produto em cena" loading="lazy">
                         <div class="storyboard-caption">Produto em cena <span>Demo</span></div>
                       </div>
-                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-5.webp" data-lightbox-caption="Na rua — Dinâmico com fundo urbano real">
+                      <div class="storyboard-item tall" data-lightbox-img="assets/showcase/ugc-5.webp" data-lightbox-caption="Na rua: dinâmico com fundo urbano real">
                         <img src="assets/showcase/ugc-5.webp" alt="Vídeo na rua" loading="lazy">
                         <div class="storyboard-caption">Na rua <span>Externo</span></div>
                       </div>
@@ -615,7 +641,6 @@
                   </div>
                 </article>
 
-                <!-- Passo 12 -->
                 <article class="step-card" id="passo-12">
                   <div class="step-head">
                     <label class="step-check">
@@ -623,8 +648,7 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 12</span>
-                      <h4>Crie a imagem inicial do primeiro vídeo</h4>
+                      <h4><span class="step-num-inline">12</span>Crie a imagem inicial do primeiro vídeo</h4>
                     </div>
                   </div>
                   <div class="step-body">
@@ -644,7 +668,6 @@
                   </div>
                 </article>
 
-                <!-- Passo 13 -->
                 <article class="step-card" id="passo-13">
                   <div class="step-head">
                     <label class="step-check">
@@ -652,8 +675,7 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 13</span>
-                      <h4>Crie uma segunda pose inicial</h4>
+                      <h4><span class="step-num-inline">13</span>Crie uma segunda pose inicial</h4>
                     </div>
                   </div>
                   <div class="step-body">
@@ -697,6 +719,11 @@
 
             <!-- ================= CAPÍTULO 05 ================= -->
             <section class="chapter-card" id="cap-5" data-chapter>
+              <div class="mac-bar">
+                <span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mac-title">capitulo-05-voz-e-video.md</span>
+                <span class="mac-meta">5 passos · 4 prompts</span>
+              </div>
               <button class="chapter-header" type="button" aria-expanded="true" aria-controls="body-cap-5">
                 <div class="chapter-header-left">
                   <span class="chapter-num">05</span>
@@ -712,7 +739,6 @@
               </button>
               <div class="chapter-body" id="body-cap-5">
 
-                <!-- Passo 14 -->
                 <article class="step-card" id="passo-14">
                   <div class="step-head">
                     <label class="step-check">
@@ -720,8 +746,7 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 14</span>
-                      <h4>Gere a primeira fala no Google Flow</h4>
+                      <h4><span class="step-num-inline">14</span>Gere a primeira fala no Google Flow</h4>
                     </div>
                   </div>
                   <div class="step-body">
@@ -747,7 +772,6 @@
                   </div>
                 </article>
 
-                <!-- Passo 15 -->
                 <article class="step-card" id="passo-15">
                   <div class="step-head">
                     <label class="step-check">
@@ -755,8 +779,7 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 15</span>
-                      <h4>Revise o primeiro take</h4>
+                      <h4><span class="step-num-inline">15</span>Revise o primeiro take</h4>
                     </div>
                   </div>
                   <div class="step-body">
@@ -764,7 +787,6 @@
                   </div>
                 </article>
 
-                <!-- Passo 16 -->
                 <article class="step-card" id="passo-16">
                   <div class="step-head">
                     <label class="step-check">
@@ -772,8 +794,7 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 16</span>
-                      <h4>Use o primeiro clipe para guiar o segundo</h4>
+                      <h4><span class="step-num-inline">16</span>Use o primeiro clipe para guiar o segundo</h4>
                     </div>
                   </div>
                   <div class="step-body">
@@ -799,7 +820,6 @@
                   </div>
                 </article>
 
-                <!-- Passo 17 -->
                 <article class="step-card" id="passo-17">
                   <div class="step-head">
                     <label class="step-check">
@@ -807,8 +827,7 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 17</span>
-                      <h4>Iguale as duas vozes</h4>
+                      <h4><span class="step-num-inline">17</span>Iguale as duas vozes</h4>
                     </div>
                   </div>
                   <div class="step-body">
@@ -828,7 +847,6 @@
                   </div>
                 </article>
 
-                <!-- Passo 18 -->
                 <article class="step-card" id="passo-18">
                   <div class="step-head">
                     <label class="step-check">
@@ -836,12 +854,11 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 18</span>
-                      <h4>Escolha o que mostrar durante a resposta (ou revele um produto)</h4>
+                      <h4><span class="step-num-inline">18</span>Escolha o que mostrar durante a resposta (ou revele um produto)</h4>
                     </div>
                   </div>
                   <div class="step-body">
-                    <p>Para este primeiro vídeo, deixe <strong>“Folha”</strong> à mão e pule para o passo 19 — você já tem tudo pronto.</p>
+                    <p>Para este primeiro vídeo, deixe <strong>“Folha”</strong> à mão e pule para o passo 19, pois você já tem tudo pronto.</p>
                     <p>Quando quiser fazer um <strong>vídeo de produto</strong>, você pode mostrar o item exatamente na hora em que ela fala o nome dele. No <strong>Seedance 2.5</strong>, selecione o modo <strong>Reference</strong>. Anexe a foto da criadora, a foto do produto e um clipe mudo do gesto de pegar o item.</p>
                     <ul class="step-list">
                       <li>Use as tags que a ferramenta atribuir, mantendo cada tag junta (como <code>@image1</code>). Remova qualquer tag de arquivo que você não anexou.</li>
@@ -872,6 +889,11 @@
 
             <!-- ================= CAPÍTULO 06 ================= -->
             <section class="chapter-card" id="cap-6" data-chapter>
+              <div class="mac-bar">
+                <span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mac-title">capitulo-06-edicao-capcut.md</span>
+                <span class="mac-meta">4 passos · 2 prompts</span>
+              </div>
               <button class="chapter-header" type="button" aria-expanded="true" aria-controls="body-cap-6">
                 <div class="chapter-header-left">
                   <span class="chapter-num">06</span>
@@ -887,7 +909,6 @@
               </button>
               <div class="chapter-body" id="body-cap-6">
 
-                <!-- Passo 19 -->
                 <article class="step-card" id="passo-19">
                   <div class="step-head">
                     <label class="step-check">
@@ -895,8 +916,7 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 19</span>
-                      <h4>Junte os dois clipes no corte certo</h4>
+                      <h4><span class="step-num-inline">19</span>Junte os dois clipes no corte certo</h4>
                     </div>
                   </div>
                   <div class="step-body">
@@ -916,7 +936,6 @@
                   </div>
                 </article>
 
-                <!-- Passo 20 -->
                 <article class="step-card" id="passo-20">
                   <div class="step-head">
                     <label class="step-check">
@@ -924,8 +943,7 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 20</span>
-                      <h4>Coloque a imagem por cima da resposta</h4>
+                      <h4><span class="step-num-inline">20</span>Coloque a imagem por cima da resposta</h4>
                     </div>
                   </div>
                   <div class="step-body">
@@ -946,7 +964,6 @@
                   </div>
                 </article>
 
-                <!-- Passo 21 -->
                 <article class="step-card" id="passo-21">
                   <div class="step-head">
                     <label class="step-check">
@@ -954,22 +971,20 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 21</span>
-                      <h4>Ajuste o ritmo e a cor</h4>
+                      <h4><span class="step-num-inline">21</span>Ajuste o ritmo e a cor</h4>
                     </div>
                   </div>
                   <div class="step-body">
-                    <p>Se ainda houver alguma pausa longa, apare primeiro. Se a entrega inteira parecer lenta, compare uma cópia em velocidade <strong>1.15×</strong> — volte ao original se a voz parecer apressada.</p>
-                    <p>Se a imagem parecer quente ou saturada demais (muito “cara de IA”), teste estes ajustes em uma cópia e compare o tom de pele com o original antes de manter:</p>
+                    <p>Se ainda houver alguma pausa longa, apare primeiro. Se a entrega inteira parecer lenta, compare uma cópia em velocidade <strong>1.15×</strong> e volte ao original se a voz parecer apressada.</p>
+                    <p>Se a imagem parecer quente ou saturada demais, teste estes ajustes em uma cópia e compare o tom de pele com o original antes de manter:</p>
                     <div class="chips-row">
-                      <span class="chip"><strong>Temperatura:</strong> −3</span>
+                      <span class="chip"><strong>Temperatura:</strong> -3</span>
                       <span class="chip"><strong>Matiz (Tint):</strong> +2</span>
-                      <span class="chip"><strong>Saturação:</strong> −6</span>
+                      <span class="chip"><strong>Saturação:</strong> -6</span>
                     </div>
                   </div>
                 </article>
 
-                <!-- Passo 22 -->
                 <article class="step-card" id="passo-22">
                   <div class="step-head">
                     <label class="step-check">
@@ -977,8 +992,7 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 22</span>
-                      <h4>Adicione legendas e exporte o vídeo</h4>
+                      <h4><span class="step-num-inline">22</span>Adicione legendas e exporte o vídeo</h4>
                     </div>
                   </div>
                   <div class="step-body">
@@ -1007,6 +1021,11 @@
 
             <!-- ================= CAPÍTULO 07 ================= -->
             <section class="chapter-card" id="cap-7" data-chapter>
+              <div class="mac-bar">
+                <span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mac-title">capitulo-07-publicacao-e-escala.md</span>
+                <span class="mac-meta">4 passos · 2 prompts</span>
+              </div>
               <button class="chapter-header" type="button" aria-expanded="true" aria-controls="body-cap-7">
                 <div class="chapter-header-left">
                   <span class="chapter-num">07</span>
@@ -1022,7 +1041,6 @@
               </button>
               <div class="chapter-body" id="body-cap-7">
 
-                <!-- Passo 23 -->
                 <article class="step-card" id="passo-23">
                   <div class="step-head">
                     <label class="step-check">
@@ -1030,8 +1048,7 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 23</span>
-                      <h4>Assista duas vezes no celular antes de postar</h4>
+                      <h4><span class="step-num-inline">23</span>Assista duas vezes no celular antes de postar</h4>
                     </div>
                   </div>
                   <div class="step-body">
@@ -1054,7 +1071,6 @@
                   </div>
                 </article>
 
-                <!-- Passo 24 -->
                 <article class="step-card" id="passo-24">
                   <div class="step-head">
                     <label class="step-check">
@@ -1062,12 +1078,11 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 24</span>
-                      <h4>Guarde o clipe que funcionou</h4>
+                      <h4><span class="step-num-inline">24</span>Guarde o clipe que funcionou</h4>
                     </div>
                   </div>
                   <div class="step-body">
-                    <p>Salve a pasta mestra com <strong>“Criadora”</strong>, <strong>“Folha”</strong>, as duas imagens iniciais e os dois clipes falados. Para testar um novo gancho de abertura, basta duplicar o projeto no CapCut e trocar só <strong>“Pergunta”</strong> — por exemplo: “Como eu mudo a pose sem perder o rosto dela?” mantendo a mesma resposta.</p>
+                    <p>Salve a pasta mestra com <strong>“Criadora”</strong>, <strong>“Folha”</strong>, as duas imagens iniciais e os dois clipes falados. Para testar um novo gancho de abertura, basta duplicar o projeto no CapCut e trocar só <strong>“Pergunta”</strong> (por exemplo: “Como eu mudo a pose sem perder o rosto dela?”), mantendo a mesma resposta.</p>
                     <div class="storyboard-grid">
                       <div class="storyboard-item" data-lightbox-img="assets/showcase/ugc-1.webp" data-lightbox-caption="Arquivo-base: Rosto (Criadora)">
                         <img src="assets/showcase/ugc-1.webp" alt="Rosto base" loading="lazy">
@@ -1097,7 +1112,6 @@
                   </div>
                 </article>
 
-                <!-- Passo 25 -->
                 <article class="step-card" id="passo-25">
                   <div class="step-head">
                     <label class="step-check">
@@ -1105,8 +1119,7 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 25</span>
-                      <h4>Varie os formatos mantendo o mesmo rosto</h4>
+                      <h4><span class="step-num-inline">25</span>Varie os formatos mantendo o mesmo rosto</h4>
                     </div>
                   </div>
                   <div class="step-body">
@@ -1146,7 +1159,6 @@
                   </div>
                 </article>
 
-                <!-- Passo 26 -->
                 <article class="step-card" id="passo-26">
                   <div class="step-head">
                     <label class="step-check">
@@ -1154,8 +1166,7 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 26</span>
-                      <h4>Teste uma cena antes de gerar o restante</h4>
+                      <h4><span class="step-num-inline">26</span>Teste uma cena antes de gerar o restante</h4>
                     </div>
                   </div>
                   <div class="step-body">
@@ -1180,6 +1191,11 @@
 
             <!-- ================= CAPÍTULO 08 ================= -->
             <section class="chapter-card" id="cap-8" data-chapter>
+              <div class="mac-bar">
+                <span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mac-title">capitulo-08-diagnostico.md</span>
+                <span class="mac-meta">1 passo · 1 prompt</span>
+              </div>
               <button class="chapter-header" type="button" aria-expanded="true" aria-controls="body-cap-8">
                 <div class="chapter-header-left">
                   <span class="chapter-num">08</span>
@@ -1195,7 +1211,6 @@
               </button>
               <div class="chapter-body" id="body-cap-8">
 
-                <!-- Passo 27 -->
                 <article class="step-card" id="passo-27">
                   <div class="step-head">
                     <label class="step-check">
@@ -1203,8 +1218,7 @@
                       <span class="step-check-box"><svg class="icon"><use href="#i-check"/></svg></span>
                     </label>
                     <div class="step-title-group">
-                      <span class="step-kicker">Passo 27</span>
-                      <h4>Guia rápido de diagnóstico e correção</h4>
+                      <h4><span class="step-num-inline">27</span>Guia rápido de diagnóstico e correção</h4>
                     </div>
                   </div>
                   <div class="step-body">
@@ -1266,8 +1280,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/sam-avatar.webp" alt="" width="28" height="28">
-        <span>Guia UGC com IA — Baseado no AI UGC Kit de Sam (@sammgrowth), adaptado em português.</span>
+        <img src="assets/sam-avatar.webp" alt="" width="26" height="26">
+        <span>Guia UGC com IA · Studio Lookbook Editorial (baseado no AI UGC Kit de @sammgrowth)</span>
       </div>
       <a class="btn btn-sm btn-ghost" href="#topo">Voltar ao topo</a>
     </div>
@@ -1288,7 +1302,7 @@
       <button type="button" class="btn btn-sm btn-ghost" id="video-prev">
         <svg class="icon"><use href="#i-arrow-left"/></svg> Anterior
       </button>
-      <span id="video-counter" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted)">1 / 6</span>
+      <span id="video-counter" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-muted)">1 / 6</span>
       <button type="button" class="btn btn-sm btn-ghost" id="video-next">
         Próximo <svg class="icon"><use href="#i-arrow-right"/></svg>
       </button>
